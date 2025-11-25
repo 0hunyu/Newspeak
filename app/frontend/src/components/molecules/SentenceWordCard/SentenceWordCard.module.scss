@@ -1,0 +1,177 @@
+@use 'sass:color';
+
+.cardWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+
+  &.unused {
+    filter: grayscale(100%);
+  }
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: $responsive-padding-container $responsive-gap-small;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+  overflow: visible;
+
+}
+
+.favoriteButton {
+  position: absolute;
+  top: $spacing-xs;
+  left: $spacing-xs;
+  width: auto;
+  height: auto;
+  border: none;
+  background: transparent;
+  color: $gray-500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2xs;
+  transition: transform 0.2s ease;
+  z-index: 10;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:focus-visible {
+    outline: $border-normal solid #ff6b6b;
+    outline-offset: $border-normal;
+    border-radius: $spacing-xs;
+  }
+}
+
+.refreshButton {
+  position: absolute;
+  top: -$spacing-md;
+  right: -$spacing-md;
+  width: $size-xs;
+  height: $size-xs;
+  border: none;
+  border-radius: $radius-full;
+  background: $white;
+  border: $border-normal solid $primary;
+  color: $primary;
+  font-size: $text-base;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 10;
+  box-shadow: $shadow-sm;
+
+  &:hover:not(:disabled) {
+    background: $primary;
+    color: $white;
+    box-shadow: $shadow-md;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: $gray-100;
+    border-color: $gray-300;
+    color: $gray-400;
+  }
+
+  &:focus-visible {
+    outline: $border-normal solid $primary;
+    outline-offset: $border-normal;
+  }
+}
+
+.wordContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  width: 100%;
+}
+
+.wordRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  min-height: $size-xs;
+}
+
+.wordText {
+  user-select: none;
+  word-break: keep-all;
+  line-height: 1.4;
+  font-size: $text-lg;
+  color: $gray-900;
+}
+
+.pronunciation {
+  user-select: none;
+  color: $gray-600;
+  font-size: $text-sm;
+  font-weight: $font-regular;
+  margin-left: $spacing-xs;
+}
+
+.meaning {
+  user-select: none;
+  color: $gray-700;
+  font-size: $text-xs;
+  font-weight: $font-regular;
+  margin-top: $spacing-xs;
+}
+
+.ttsButton {
+  opacity: 1;
+  z-index: 3;
+  margin-left: $spacing-xs;
+  isolation: isolate;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+  flex-shrink: 0;
+  width: $size-xs;
+  height: $size-xs;
+}
+
+.ttsButtonWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+@include mobile {
+  .card {
+    padding: $responsive-padding-container $responsive-gap-small;
+  }
+
+  .wordText {
+    font-size: $responsive-text-dynamic-md;
+  }
+
+  .favoriteButton {
+    top: $spacing-xs;
+    left: $spacing-xs;
+  }
+
+  .refreshButton {
+    width: $size-xs;
+    height: $size-xs;
+    font-size: $text-sm;
+    top: -$spacing-sm;
+    right: -$spacing-sm;
+  }
+}

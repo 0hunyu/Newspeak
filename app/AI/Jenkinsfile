@@ -1,0 +1,176 @@
+pipeline {
+    agent {
+        label 'judge-worker'
+    }
+
+    environment {
+        DOCKERHUB_USERNAME = 'rudrn0110'
+        DOCKER_CREDENTIALS_ID = 'dockerhub-credentials'
+
+        REPOSITORY_URL = 'https://lab.ssafy.com/rudrn0110/c204-spec-ai-judge-api.git'
+        REPOSITORY_TOKEN = 'gitlab_token_spec_ai_judge_with_pw'
+
+        PROD_APP_ENV_ID = 'prod-ai-judge-env-file'
+
+        MATTERMOST_URL = 'https://meeting.ssafy.com/hooks/j1r4x1ppw7fw8raooyj5jy4b8w'
+        MATTERMOST_CHANNEL_ID = 'tzwbhpnyytgsunboj5j6k6o8fe'
+    }
+
+    stages {
+        stage('Branch Check') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME != 'master' && env.BRANCH_NAME != 'development') {
+                        echo "Skipping build for branch: ${env.BRANCH_NAME}"
+                        currentBuild.result = 'NOT_BUILT'
+                        error("Branch ${env.BRANCH_NAME} is not configured for CI/CD")
+                    }
+                }
+            }
+        }
+
+        stage('Initialize Environment') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME == 'master') {
+                        env.DEPLOY_TARGET = 'Production'
+                        env.IMAGE_NAME = 'c204-spec-ai-judge-api'
+                        env.DOCKER_COMPOSE_ENV_ID = 'docker-compose-env-file'
+                        env.DEPLOY_SERVER = 'ubuntu@j13c204a.p.ssafy.io'
+                        env.SSH_CREDENTIALS_ID = 'AWS_SSH_KEY'
+                    } else if (env.BRANCH_NAME == 'development') {
+                        env.DEPLOY_TARGET = 'Development'
+                        env.IMAGE_NAME = 'c204-spec-ai-judge-api-dev'
+                        env.DOCKER_COMPOSE_ENV_ID = 'dev-docker-compose-env-file'
+                        env.DEPLOY_SERVER = 'rudrn@dev.gggkkk.site'
+                        env.SSH_CREDENTIALS_ID = 'DEV_SSH_KEY'
+                    }
+                    env.FULL_IMAGE_NAME = "${env.DOCKERHUB_USERNAME}/${env.IMAGE_NAME}"
+                }
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build & Push Image') {
+                    steps {
+                        withCredentials([usernamePassword(
+                            credentialsId: DOCKER_CREDENTIALS_ID,
+                            usernameVariable: 'DOCKER_USER',
+                            passwordVariable: 'DOCKER_PASS'
+                        )]) {
+                            sh """
+                                # 1. Log in to Docker Hub FIRST
+                                echo ${DOCKER_PASS} | docker login -u ${DOCKER_USER} --password-stdin
+
+                                # 2. Build the image with the build number tag
+                                docker build -t ${FULL_IMAGE_NAME}:${BUILD_NUMBER} .
+
+                                # 3. Add the 'latest' tag to the same image
+                                docker tag ${FULL_IMAGE_NAME}:${BUILD_NUMBER} ${FULL_IMAGE_NAME}:latest
+
+                                # 4. Push both tags
+                                docker push ${FULL_IMAGE_NAME}:${BUILD_NUMBER}
+                                docker push ${FULL_IMAGE_NAME}:latest
+
+                                # 5. Log out
+                                docker logout
+                            """
+                        }
+                    }
+                }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    sshagent(credentials: [env.SSH_CREDENTIALS_ID]) {
+                        withCredentials([file(credentialsId: env.DOCKER_COMPOSE_ENV_ID, variable: 'COMPOSE_ENV')]) {
+                            sh '''
+                                ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "rm -f ~/app/.env"
+                                scp -o StrictHostKeyChecking=no ${COMPOSE_ENV} ${DEPLOY_SERVER}:~/app/.env
+                                ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "chmod 400 ~/app/.env"
+                            '''
+                        }
+
+                        withCredentials([file(credentialsId: PROD_APP_ENV_ID, variable: 'APP_ENV')]) {
+                            sh '''
+                                echo "Sending application env file..."
+                                ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "rm -f ~/app/app.env"
+                                scp -o StrictHostKeyChecking=no ${APP_ENV} ${DEPLOY_SERVER}:~/app/app.env
+                                ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "chmod 400 ~/app/app.env"
+                            '''
+                        }
+
+                        sh """
+                            ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "cd ~/app && ./deploy.sh fastapi ${BUILD_NUMBER}"
+                        """
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            script {
+                sendMattermostNotification('SUCCESS', 'good', '🔵 ')
+            }
+        }
+        failure {
+            script {
+                if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'development') {
+                    sendMattermostNotification('FAILED', 'danger', '🔴 ')
+                }
+            }
+        }
+        always {
+            script {
+                if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'development') {
+                    sh 'docker image prune -f || true'
+                }
+            }
+        }
+    }
+}
+
+def sendMattermostNotification(status, color, emoji) {
+    def author = sh(script: "git log -1 --pretty=format:'%an'", returnStdout: true).trim()
+    def commitMsg = sh(script: "git log -1 --pretty=format:'%B'", returnStdout: true).trim()
+    def duration = currentBuild.durationString.replace(' and counting', '')
+
+    if (commitMsg.length() > 100) {
+        commitMsg = commitMsg.substring(0, 100) + "..."
+    }
+
+    def payload = [
+        channel_id: "${MATTERMOST_CHANNEL_ID}",
+        username: "Jenkins Deploy Bot",
+        icon_emoji: ":jenkins:",
+        attachments: [[
+            color: color,
+            author_name: "${emoji} ${status}",
+            title: "${IMAGE_NAME} Build #${BUILD_NUMBER}",
+            title_link: "${BUILD_URL}",
+            fields: [
+                [title: "Author", value: author, short: true],
+                [title: "Branch", value: "${env.BRANCH_NAME}", short: true],
+                [title: "Commit", value: commitMsg, short: true],
+                [title: "Duration", value: duration, short: true]
+            ],
+            footer: "Jenkins CI/CD",
+            footer_icon: "https://jenkins.io/images/logos/jenkins/jenkins.png",
+            ts: System.currentTimeMillis() / 1000 as Integer
+        ]]
+    ]
+
+    httpRequest(
+        url: "${MATTERMOST_URL}",
+        httpMode: 'POST',
+        contentType: 'APPLICATION_JSON',
+        requestBody: groovy.json.JsonOutput.toJson(payload)
+    )
+}

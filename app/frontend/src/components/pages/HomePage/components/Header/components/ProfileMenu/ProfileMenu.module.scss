@@ -1,0 +1,102 @@
+.profileContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.nickname {
+  font-size: $text-base;
+  font-weight: $font-medium;
+  color: $gray-700;
+  user-select: none;
+}
+
+.profileWrapper {
+  position: relative;
+}
+
+.profileButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  outline: none;
+  transition: transform 200ms ease-out;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.profileImage {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid $gray-200;
+  transition: border-color 200ms ease-out;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  &:hover {
+    border-color: $primary;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+  }
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + $spacing-xs);
+  right: 0;
+  background-color: $white;
+  border: $border-thin solid $gray-200;
+  border-radius: $radius-lg;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  min-width: 140px;
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+  }
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: $gray-700;
+  text-align: left;
+  outline: none;
+  position: relative;
+  
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: -2px;
+  }
+  
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}

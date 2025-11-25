@@ -1,0 +1,80 @@
+.wordbookContainer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-md;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  @include mobile {
+    padding: $spacing-sm;
+  }
+}
+
+.header {
+  flex-shrink: 0;
+  padding-bottom: $spacing-md;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.footer {
+  flex-shrink: 0;
+  padding-top: $spacing-md;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+.indexIndicator {
+  padding: $spacing-sm $spacing-md;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur($blur-sm);
+  border: $border-thin solid rgba(0, 0, 0, 0.1);
+  border-radius: $spacing-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+}
+
+.loadingContainer,
+.errorContainer,
+.emptyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl $spacing-md;
+  gap: $spacing-md;
+  text-align: center;
+  flex: 1;
+}
+
+.loadingSpinner {
+  width: $size-xs;
+  height: $size-xs;
+  border: $border-thick solid $gray-200;
+  border-top: $border-thick solid $primary;
+  border-radius: $radius-full;
+  animation: spin 1s linear infinite;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,27 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.videoContainer {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  
+  :global(.youtube-player-view) {
+    height: 100% !important;
+  }
+
+  :global(.youtube-player-view__player) {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}

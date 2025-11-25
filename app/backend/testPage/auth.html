@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인증 API 테스트 - NewSpeaking</title>
+    <script src="https://developers.kakao.com/sdk/js/kakao.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #666;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #555;
+        }
+        
+        .api-section {
+            margin-bottom: 3rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .api-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .api-content {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .method-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .post { background: #28a745; }
+        .get { background: #007bff; }
+        .delete { background: #dc3545; }
+        .patch { background: #fd7e14; }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .success { border-color: #28a745; background-color: #d4edda; }
+        .error { border-color: #dc3545; background-color: #f8d7da; }
+        
+        .example-section {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .example-section h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+        
+        .example-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #495057;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="nav-link">← 메인 페이지로 돌아가기</a>
+            <h1>🔐 인증 API 테스트</h1>
+            <p>AuthController의 모든 API를 테스트할 수 있습니다</p>
+        </div>
+
+        <!-- 1. 카카오 로그인 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge post">POST</span>
+                /api/v1/auth/login - 카카오 로그인
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Request Body</h4>
+                    <div class="example-code">{
+  "accessToken": "AAAAAgNo9Yom7X..."
+}</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "로그인 성공",
+  "data": {
+    "user": {
+      "id": 12345,
+      "email": "user@example.com",
+      "nickname": "홍길동",
+      "profileImageUrl": "https://example.com/images/profile.jpg",
+      "rating": 1250,
+      "createdAt": "2024-11-15T08:20:00Z",
+      "updatedAt": "2024-12-01T16:20:00Z"
+    },
+    "token": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+      "refreshToken": "eyJhbGciOiJIUzI1NiIs..."
+    }
+  }
+}
+
+쿠키 설정:
+Set-Cookie: accessToken=eyJhbGciOiJIUzI1NiIs...; HttpOnly; Secure; Path=/api/v1
+Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiIs...; HttpOnly; Secure; Path=/api/v1/auth/refresh</div>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginAccessToken">카카오 Access Token</label>
+                        <input type="text" id="loginAccessToken" placeholder="카카오에서 받은 Access Token을 입력하세요">
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('loginResult')">결과 초기화</button>
+                    <button type="button" class="test-btn" onclick="getKakaoToken()" style="background: #FEE500; color: #000;">카카오 Access Token 발급받기</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="loginResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 토큰 재발급 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge post">POST</span>
+                /api/v1/auth/refresh - 토큰 재발급
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Request Body</h4>
+                    <div class="example-code">{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIs..."
+}</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "Access Token 재발급 성공"
+}
+
+쿠키 설정:
+Set-Cookie: accessToken=eyJhbGciOiJIUzI1NiIs...; HttpOnly; Secure; Path=/api/v1
+Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiIs...; HttpOnly; Secure; Path=/api/v1/auth/refresh</div>
+                </div>
+                
+                <form id="refreshForm">
+                    <p><strong>쿠키에서 자동으로 Refresh Token을 읽어서 처리합니다.</strong></p>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('refreshResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="refreshResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 회원가입 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge post">POST</span>
+                /api/v1/auth/signup - 회원가입 (카카오 로그인 안내)
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "message": "현재는 카카오 로그인을 통한 회원가입만 지원합니다.",
+  "loginEndpoint": "/api/v1/auth/login"
+}</div>
+                </div>
+                
+                <form id="signupForm">
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('signupResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="signupResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 테스트 토큰 발급 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge post">POST</span>
+                /api/v1/auth/test-token - 테스트용 토큰 발급
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Request Body</h4>
+                    <div class="example-code">{
+  "email": "test@example.com",
+  "nickname": "테스트유저",
+  "profileImageUrl": "https://example.com/profile.jpg"
+}</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "로그인 성공",
+  "data": {
+    "user": {
+      "id": 67890,
+      "email": "test@example.com",
+      "nickname": "테스트유저",
+      "profileImageUrl": "https://example.com/profile.jpg",
+      "rating": 0,
+      "createdAt": "2024-12-11T15:30:00Z",
+      "updatedAt": "2024-12-11T15:30:00Z"
+    },
+    "token": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+      "refreshToken": "eyJhbGciOiJIUzI1NiIs..."
+    }
+  }
+}
+
+쿠키 설정:
+Set-Cookie: accessToken=eyJhbGciOiJIUzI1NiIs...; HttpOnly; Secure; Path=/api/v1
+Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiIs...; HttpOnly; Secure; Path=/api/v1/auth/refresh</div>
+                </div>
+                
+                <form id="testTokenForm">
+                    <div class="form-group">
+                        <label for="testEmail">이메일</label>
+                        <input type="email" id="testEmail" value="test@example.com" placeholder="테스트용 이메일">
+                    </div>
+                    <div class="form-group">
+                        <label for="testNickname">닉네임</label>
+                        <input type="text" id="testNickname" value="테스트유저" placeholder="테스트용 닉네임">
+                    </div>
+                    <div class="form-group">
+                        <label for="testProfileUrl">프로필 이미지 URL</label>
+                        <input type="url" id="testProfileUrl" value="https://example.com/profile.jpg" placeholder="프로필 이미지 URL">
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('testTokenResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="testTokenResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 로그아웃 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge delete">DELETE</span>
+                /api/v1/auth/sessions - 로그아웃
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Cookie 인증</h4>
+                    <div class="example-code">🍪 Cookie 기반 인증이 필요합니다 (로그인 후 자동으로 설정됨)</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "로그아웃 완료"
+}
+
+쿠키 삭제:
+Set-Cookie: accessToken=; HttpOnly; Secure; Path=/api/v1; Max-Age=0
+Set-Cookie: refreshToken=; HttpOnly; Secure; Path=/api/v1/auth/refresh; Max-Age=0</div>
+                </div>
+                
+                <form id="logoutForm">
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('logoutResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="logoutResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let KAKAO_APP_KEY = null;
+        
+        // 백엔드에서 카카오 앱 키를 가져와 SDK 초기화
+        async function initializeKakao() {
+            try {
+                const response = await fetch(`${getApiDomain()}/api/v1/auth/kakao-app-key`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                KAKAO_APP_KEY = data.appKey;
+                console.log(KAKAO_APP_KEY);
+                
+                if (!KAKAO_APP_KEY) {
+                    console.error('카카오 앱 키를 가져올 수 없습니다.');
+                    return;
+                }
+                
+                if (typeof Kakao !== 'undefined') {
+                    Kakao.init(KAKAO_APP_KEY);
+                    console.log('Kakao SDK 초기화:', Kakao.isInitialized());
+                } else {
+                    console.error('Kakao SDK가 로드되지 않았습니다.');
+                }
+            } catch (error) {
+                console.error('카카오 초기화 실패:', error);
+                console.error('백엔드 서버가 실행 중인지 확인하세요.');
+            }
+        }
+        
+        // 페이지 로드 시 초기화
+        window.addEventListener('DOMContentLoaded', initializeKakao);
+
+        // 도메인 가져오기 함수
+        function getApiDomain() {
+            return localStorage.getItem('apiDomain') || 'http://localhost:8080';
+        }
+
+        // 공통 함수들
+        function clearResult(resultId) {
+            document.getElementById(resultId).textContent = '결과가 여기에 표시됩니다.';
+            document.getElementById(resultId).className = 'result-box';
+        }
+
+        function displayResult(resultId, data, isSuccess) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = JSON.stringify(data, null, 2);
+            resultElement.className = `result-box ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        function displayError(resultId, error) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = `Error: ${error.message || error}`;
+            resultElement.className = 'result-box error';
+        }
+
+        // 1. 카카오 로그인 API 테스트
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const accessToken = document.getElementById('loginAccessToken').value;
+            const url = `${getApiDomain()}/api/v1/auth/login`;
+            
+            if (!accessToken) {
+                alert('카카오 Access Token을 입력해주세요.');
+                return;
+            }
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include', // 쿠키 포함하여 요청
+                    body: JSON.stringify({
+                        accessToken: accessToken
+                    })
+                });
+                
+                const data = await response.json();
+                displayResult('loginResult', data, response.ok);
+                
+            } catch (error) {
+                displayError('loginResult', error);
+            }
+        });
+
+        // 2. 토큰 재발급 API 테스트
+        document.getElementById('refreshForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = `${getApiDomain()}/api/v1/auth/refresh`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    credentials: 'include' // 쿠키 포함하여 요청
+                });
+                
+                const data = await response.json();
+                displayResult('refreshResult', data, response.ok);
+                
+            } catch (error) {
+                displayError('refreshResult', error);
+            }
+        });
+
+        // 3. 회원가입 API 테스트
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = `${getApiDomain()}/api/v1/auth/signup`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const data = await response.json();
+                displayResult('signupResult', data, response.ok);
+            } catch (error) {
+                displayError('signupResult', error);
+            }
+        });
+
+        // 4. 테스트 토큰 발급 API 테스트
+        document.getElementById('testTokenForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('testEmail').value;
+            const nickname = document.getElementById('testNickname').value;
+            const profileImageUrl = document.getElementById('testProfileUrl').value;
+            const url = `${getApiDomain()}/api/v1/auth/test-token`;
+            
+            if (!email || !nickname) {
+                alert('이메일과 닉네임은 필수입니다.');
+                return;
+            }
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include', // 쿠키 포함하여 요청
+                    body: JSON.stringify({
+                        email: email,
+                        nickname: nickname,
+                        profileImageUrl: profileImageUrl
+                    })
+                });
+                
+                const data = await response.json();
+                displayResult('testTokenResult', data, response.ok);
+            } catch (error) {
+                displayError('testTokenResult', error);
+            }
+        });
+
+        // 5. 로그아웃 API 테스트
+        document.getElementById('logoutForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = `${getApiDomain()}/api/v1/auth/sessions`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'DELETE',
+                    credentials: 'include' // 쿠키 포함하여 요청
+                });
+                
+                const data = await response.json();
+                displayResult('logoutResult', data, response.ok);
+                
+            } catch (error) {
+                displayError('logoutResult', error);
+            }
+        });
+
+        // 카카오 Access Token 발급받기 함수
+        function getKakaoToken() {
+            if (typeof Kakao === 'undefined') {
+                alert('카카오 SDK가 로드되지 않았습니다. 페이지를 새로고침해주세요.');
+                return;
+            }
+            
+            if (!Kakao.isInitialized()) {
+                alert('카카오 SDK가 초기화되지 않았습니다. KAKAO_APP_KEY를 확인해주세요.');
+                return;
+            }
+
+            Kakao.Auth.login({
+                success: function(authObj) {
+                    console.log('카카오 로그인 성공:', authObj);
+                    // Access Token을 입력창에 자동으로 입력
+                    document.getElementById('loginAccessToken').value = authObj.access_token;
+                    alert('카카오 Access Token이 입력창에 자동으로 입력되었습니다.');
+                },
+                fail: function(err) {
+                    console.error('카카오 로그인 실패:', err);
+                    alert('카카오 로그인 실패: ' + JSON.stringify(err));
+                }
+            });
+        }
+    </script>
+</body>
+</html>

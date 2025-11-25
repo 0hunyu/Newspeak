@@ -1,0 +1,97 @@
+.news_article__list {
+  padding: 3vw 5vw;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  gap: 3rem;
+
+  & > *{
+    cursor: pointer;
+  }
+
+  &__left{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  &__right{
+    width: 100%;
+    height: 100%;
+  }
+  &__item{
+    &__content{
+      padding: $spacing-sm $spacing-lg;
+      overflow: hidden;
+      h3, p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      h3{
+        -webkit-line-clamp: 2; // 최대 3줄
+      }
+      p{
+        -webkit-line-clamp: 6; // 최대 3줄
+      }
+    }
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  
+  &__item__0 {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    
+    &__image{
+      height: 55%;
+      width: 100%;
+      background-color: #D9D9D9;
+      min-width: 0;
+      padding: $spacing-sm;
+    }
+      p{
+        -webkit-line-clamp: 5; // 최대 3줄
+      }
+  }
+  &__item__1 {
+    width: 100%;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+
+    &__image{
+      width: 50%;
+      height: 100%;
+      background-color: #D9D9D9;
+      min-width: 0;
+      flex-shrink: 0;
+      padding: $spacing-sm;
+    }
+  }
+  &__item__2 {
+    width: 100%;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+
+    &__image{
+      width: 50%;
+      height: 100%;
+      background-color: #D9D9D9;
+      min-width: 0;
+      flex-shrink: 0;
+      padding: $spacing-sm;
+    }
+  }
+
+}

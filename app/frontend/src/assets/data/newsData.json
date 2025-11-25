@@ -1,0 +1,164 @@
+{
+  "status": "200",
+  "message": "뉴스 카테고리별 제목 조회에 성공하였습니다.",
+  "data": {
+    "categories": [
+      {
+        "category": "BUSINESS",
+        "articles": [
+          {
+            "title": "London Stock Exchange Unveils Blockchain-Based Platform for Private Funds",
+            "publishedDate": "2025-09-15 10:08:18+00:00",
+            "link": "https://biztoc.com/x/a13c664263aa357e",
+            "imageUrl": "https://imgnews.pstatic.net/image/123/2025/09/26/0002369031_001_20250926204710126.jpg?type=w800",
+            "body": "The London Stock Exchange Group (LSEG) said it facilitated the first transaction on a new blockchain-based platform for private funds.The London Stock Exchange Group (LSEG) said it facilitated the first transaction on a new blockchain-based platform for private funds.The London Stock Exchange Group (LSEG) said it facilitated the first transaction on a new blockchain-based platform for private funds.The London Stock Exchange Group (LSEG) said it facilitated the first transaction on a new blockchain-based platform for private funds.The London Stock Exchange Group (LSEG) said it facilitated the first transaction on a new blockchain-based platform for private funds."
+          },
+          {
+            "title": "Apple Announces New Product Line for Small Businesses",
+            "publishedDate": "2025-09-15 14:30:00+00:00",
+            "link": "https://example.com/business2",
+            "imageUrl": "https://imgnews.pstatic.net/image/057/2025/09/26/20250926193443_20_552_1399925_1080_7_20250926193811182.jpg?type=w800",
+            "body": "Apple Inc. revealed its latest product strategy targeting small utions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. reveautions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with inled its latest product strategy targeting small and medium enterprises with inand medium enterprises with innovative solutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with innovative solutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with innovative solutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with innovative solutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with innovative solutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with innovative solutions.Apple Inc. revealed its latest product strategy targeting small and medium enterprises with innovative solutions."
+          },
+          {
+            "title": "Global Economic Forecast Shows Positive Growth",
+            "publishedDate": "2025-09-15 16:45:00+00:00",
+            "link": "https://example.com/business3",
+            "imageUrl": "https://imgnews.pstatic.net/image/024/2025/09/26/0000100199_001_20250926210109834.jpg?type=w800",
+            "body": "Leading economists predict steady growth across major markets despite ongoing challenges."
+          }
+        ]
+      },
+      {
+        "category": "SPORTS",
+        "articles": [
+          {
+            "title": "Champions League Highlights",
+            "publishedDate": "2025-09-16 21:00:00+00:00",
+            "link": "https://example.com/sports1",
+            "imageUrl": "https://example.com/sports1.jpg",
+            "body": "Matchday highlights with goals and key moments from Europe's premier football competition."
+          },
+          {
+            "title": "Olympic Training Facility Opens in Tokyo",
+            "publishedDate": "2025-09-16 18:30:00+00:00",
+            "link": "https://example.com/sports2",
+            "imageUrl": "https://example.com/sports2.jpg",
+            "body": "State-of-the-art training facility opens its doors to international athletes preparing for upcoming competitions."
+          },
+          {
+            "title": "Tennis Championships Reach Quarter Finals",
+            "publishedDate": "2025-09-16 20:15:00+00:00",
+            "link": "https://example.com/sports3",
+            "imageUrl": "https://example.com/sports3.jpg",
+            "body": "Top seeds advance to quarter finals in what promises to be an exciting finish to the tournament."
+          }
+        ]
+      },
+      {
+        "category": "ENTERTAINMENT",
+        "articles": [
+          {
+            "title": "New Blockbuster Movie Breaks Box Office Records",
+            "publishedDate": "2025-09-16 12:00:00+00:00",
+            "link": "https://example.com/entertainment1",
+            "imageUrl": "https://example.com/entertainment1.jpg",
+            "body": "The latest superhero film has shattered opening weekend records worldwide."
+          },
+          {
+            "title": "Music Festival Announces Star-Studded Lineup",
+            "publishedDate": "2025-09-16 10:30:00+00:00",
+            "link": "https://example.com/entertainment2",
+            "imageUrl": "https://example.com/entertainment2.jpg",
+            "body": "This year's music festival promises to be the biggest yet with A-list performers from around the globe."
+          },
+          {
+            "title": "TV Series Finale Draws Record Viewership",
+            "publishedDate": "2025-09-16 22:00:00+00:00",
+            "link": "https://example.com/entertainment3",
+            "imageUrl": "https://example.com/entertainment3.jpg",
+            "body": "The highly anticipated series finale captivated audiences worldwide with its surprising conclusion."
+          }
+        ]
+      },
+      {
+        "category": "POLITICS",
+        "articles": [
+          {
+            "title": "International Climate Summit Reaches Historic Agreement",
+            "publishedDate": "2025-09-16 08:00:00+00:00",
+            "link": "https://example.com/politics1",
+            "imageUrl": "https://example.com/politics1.jpg",
+            "body": "World leaders unite in unprecedented commitment to combat climate change through coordinated action."
+          },
+          {
+            "title": "Election Results Show Tight Race in Key Districts",
+            "publishedDate": "2025-09-16 06:30:00+00:00",
+            "link": "https://example.com/politics2",
+            "imageUrl": "https://example.com/politics2.jpg",
+            "body": "Early returns indicate a competitive election cycle with several races too close to call."
+          },
+          {
+            "title": "Trade Agreement Negotiations Enter Final Phase",
+            "publishedDate": "2025-09-16 11:15:00+00:00",
+            "link": "https://example.com/politics3",
+            "imageUrl": "https://example.com/politics3.jpg",
+            "body": "Negotiators work around the clock to finalize a comprehensive trade deal before the deadline."
+          }
+        ]
+      },
+      {
+        "category": "TECHNOLOGY",
+        "articles": [
+          {
+            "title": "Revolutionary AI Breakthrough in Medical Diagnosis",
+            "publishedDate": "2025-09-16 09:00:00+00:00",
+            "link": "https://example.com/tech1",
+            "imageUrl": "https://example.com/tech1.jpg",
+            "body": "New artificial intelligence system demonstrates unprecedented accuracy in early disease detection."
+          },
+          {
+            "title": "Space Mission Successfully Launches New Satellite Array",
+            "publishedDate": "2025-09-16 05:45:00+00:00",
+            "link": "https://example.com/tech2",
+            "imageUrl": "https://example.com/tech2.jpg",
+            "body": "Advanced satellite constellation deployed to improve global communications and internet access."
+          },
+          {
+            "title": "Electric Vehicle Sales Surge to Record Highs",
+            "publishedDate": "2025-09-16 13:20:00+00:00",
+            "link": "https://example.com/tech3",
+            "imageUrl": "https://example.com/tech3.jpg",
+            "body": "Consumer adoption of electric vehicles accelerates as charging infrastructure expands nationwide."
+          }
+        ]
+      },
+      {
+        "category": "WORLD",
+        "articles": [
+          {
+            "title": "Humanitarian Aid Reaches Remote Disaster Areas",
+            "publishedDate": "2025-09-16 07:30:00+00:00",
+            "link": "https://example.com/world1",
+            "imageUrl": "https://example.com/world1.jpg",
+            "body": "International relief efforts successfully deliver critical supplies to communities affected by natural disaster."
+          },
+          {
+            "title": "Cultural Exchange Program Connects Students Globally",
+            "publishedDate": "2025-09-16 15:00:00+00:00",
+            "link": "https://example.com/world2",
+            "imageUrl": "https://example.com/world2.jpg",
+            "body": "Innovative educational initiative brings together young people from diverse backgrounds to promote understanding."
+          },
+          {
+            "title": "Archaeological Discovery Reveals Ancient Civilization",
+            "publishedDate": "2025-09-16 19:45:00+00:00",
+            "link": "https://example.com/world3",
+            "imageUrl": "https://example.com/world3.jpg",
+            "body": "Researchers uncover remarkable artifacts that shed new light on a previously unknown ancient society."
+          }
+        ]
+      }
+    ]
+  }
+}

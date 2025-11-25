@@ -1,0 +1,1 @@
+export { NewsDrag } from './NewsDrag';

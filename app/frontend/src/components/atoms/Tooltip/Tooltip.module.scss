@@ -1,0 +1,41 @@
+.tooltip {
+  position: relative;
+  animation: fadeIn 0.2s ease-out;
+  
+  &.top::after {
+    content: '';
+    position: absolute;
+    bottom: -$dimension-xs;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: $dimension-xs solid transparent;
+    border-right: $dimension-xs solid transparent;
+    border-top: $dimension-xs solid rgba(255, 255, 255, 0.7);
+  }
+  
+  &.bottom::after {
+    content: '';
+    position: absolute;
+    top: -$dimension-xs;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: $dimension-xs solid transparent;
+    border-right: $dimension-xs solid transparent;
+    border-bottom: $dimension-xs solid rgba(255, 255, 255, 0.7);
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-$spacing-xs);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

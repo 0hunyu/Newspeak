@@ -1,0 +1,193 @@
+pipeline {
+    agent {
+        label 'backend-worker'
+    }
+
+    environment {
+        // Docker Registry (공통)
+        DOCKERHUB_USERNAME = 'rudrn0110'
+        DOCKER_CREDENTIALS_ID = 'dockerhub-credentials'
+
+        // Repository (공통)
+        REPOSITORY_URL = 'https://lab.ssafy.com/rudrn0110/c204-spec-be-api.git'
+        REPOSITORY_TOKEN = 'gitlab_token_spec_be_api_with_pw'
+
+        // Mattermost (공통)
+        MATTERMOST_URL = 'https://meeting.ssafy.com/hooks/j1r4x1ppw7fw8raooyj5jy4b8w'
+        MATTERMOST_CHANNEL_ID = 'tzwbhpnyytgsunboj5j6k6o8fe'
+    }
+
+    stages {
+        stage('Branch Check') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME != 'master' && env.BRANCH_NAME != 'development') {
+                        echo "Skipping build for branch: ${env.BRANCH_NAME}"
+                        echo "Only 'master' and 'development' branches are configured for CI/CD."
+                        currentBuild.result = 'NOT_BUILT'
+                        error("Branch ${env.BRANCH_NAME} is not configured for CI/CD")
+                    }
+                    echo "Valid branch detected: ${env.BRANCH_NAME}"
+                }
+            }
+        }
+
+        stage('Initialize Environment') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME == 'master') {
+                        env.DEPLOY_TARGET = 'Production'
+                        env.IMAGE_NAME = 'c204-spec-be-api'
+                        env.ENV_CREDENTIALS_ID = 'prod-be-api-env-file'
+                        env.DOCKER_COMPOSE_ENV_ID = 'docker-compose-env-file'
+                        env.DEPLOY_SERVER = 'ubuntu@j13c204a.p.ssafy.io'
+                        env.SSH_CREDENTIALS_ID = 'AWS_SSH_KEY'
+
+                    } else if (env.BRANCH_NAME == 'development') {
+                        env.DEPLOY_TARGET = 'Development'
+                        env.IMAGE_NAME = 'c204-spec-be-api-dev'
+                        env.ENV_CREDENTIALS_ID = 'prod-be-api-env-file'
+                        env.DOCKER_COMPOSE_ENV_ID = 'dev-docker-compose-env-file'
+                        env.DEPLOY_SERVER = 'rudrn@dev.gggkkk.site'
+                        env.SSH_CREDENTIALS_ID = 'DEV_SSH_KEY'
+                    }
+
+                    env.FULL_IMAGE_NAME = "${env.DOCKERHUB_USERNAME}/${env.IMAGE_NAME}"
+                    echo "Image will be tagged as: ${env.FULL_IMAGE_NAME}"
+                }
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build & Push Image') {
+            steps {
+                sh """
+                    docker build -t ${FULL_IMAGE_NAME}:${BUILD_NUMBER} .
+                    docker tag ${FULL_IMAGE_NAME}:${BUILD_NUMBER} ${FULL_IMAGE_NAME}:latest
+                """
+
+                withCredentials([usernamePassword(
+                    credentialsId: DOCKER_CREDENTIALS_ID,
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                        echo ${DOCKER_PASS} | docker login -u ${DOCKER_USER} --password-stdin
+                        docker push ${FULL_IMAGE_NAME}:${BUILD_NUMBER}
+                        docker push ${FULL_IMAGE_NAME}:latest
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Transfer Env & Deploy') {
+            steps {
+                sshagent(credentials: [env.SSH_CREDENTIALS_ID]) {
+                    withCredentials([file(credentialsId: env.ENV_CREDENTIALS_ID, variable: 'ENV_FILE')]) {
+                        sh '''
+                            ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "mkdir -p ~/app/env"
+                            ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "rm -f ~/app/env/.env"
+                            scp -o StrictHostKeyChecking=no ${ENV_FILE} ${DEPLOY_SERVER}:~/app/env/.env
+                            ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "chmod 400 ~/app/env/.env"
+                        '''
+                    }
+
+                    withCredentials([file(credentialsId: env.DOCKER_COMPOSE_ENV_ID, variable: 'COMPOSE_ENV')]) {
+                        sh '''
+                            ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "rm -f ~/app/.env"
+                            scp -o StrictHostKeyChecking=no ${COMPOSE_ENV} ${DEPLOY_SERVER}:~/app/.env
+                            ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} "chmod 400 ~/app/.env"
+                        '''
+                    }
+
+                    sh """
+                        ssh -o StrictHostKeyChecking=no ${DEPLOY_SERVER} \\
+                            "cd ~/app && ./deploy.sh backend ${BUILD_NUMBER}"
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            script {
+                sendMattermostNotification('SUCCESS', 'good', '🔵 ')
+            }
+        }
+        failure {
+            script {
+                if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'development') {
+                    sendMattermostNotification('FAILED', 'danger', '🔴 ')
+                }
+            }
+        }
+        always {
+            script {
+                if (env.BRANCH_NAME == 'master' || env.BRANCH_NAME == 'development') {
+                    sh 'docker image prune -a -f || true'
+                }
+            }
+        }
+    }
+}
+
+def sendMattermostNotification(status, color, emoji) {
+    def author = sh(script: "git log -1 --pretty=format:'%an'", returnStdout: true).trim()
+    def commitMsg = sh(script: "git log -1 --pretty=format:'%B'", returnStdout: true).trim()
+    def duration = currentBuild.durationString.replace(' and counting', '')
+
+    if (commitMsg.contains("Merge branch")) {
+        def lines = commitMsg.split('\n')
+        for (int i = 1; i < lines.length; i++) {
+            def line = lines[i].trim()
+            if (line && !line.startsWith("See merge request")) {
+                commitMsg = line
+                break
+            }
+        }
+    }
+
+    if (commitMsg.length() > 100) {
+        commitMsg = commitMsg.substring(0, 100) + "..."
+    }
+
+    def repoName = "c204-spec-be-api"
+    def serverInfo = env.DEPLOY_SERVER ?: 'N/A'
+
+    def payload = [
+        channel_id: "${MATTERMOST_CHANNEL_ID}",
+        username: "Jenkins Deploy Bot",
+        icon_emoji: ":jenkins:",
+        attachments: [[
+            color: color,
+            author_name: "${emoji} ${status}",
+            title: "Build #${BUILD_NUMBER}",
+            title_link: "${BUILD_URL}",
+            fields: [
+                [title: "REPOSITORY", value: repoName, short: true],
+                [title: "BRANCH", value: "${env.BRANCH_NAME}", short: true],
+                [title: "AUTHOR", value: author, short: true],
+                [title: "SERVER", value: serverInfo, short: true],
+                [title: "COMMIT", value: commitMsg, short: true],
+                [title: "DURATION", value: "${duration}", short: true]
+            ],
+            footer: "Jenkins CI/CD",
+            footer_icon: "https://jenkins.io/images/logos/jenkins/jenkins.png",
+            ts: System.currentTimeMillis() / 1000 as Integer
+        ]]
+    ]
+
+    httpRequest(
+        url: "${MATTERMOST_URL}",
+        httpMode: 'POST',
+        contentType: 'APPLICATION_JSON',
+        requestBody: groovy.json.JsonOutput.toJson(payload)
+    )
+}

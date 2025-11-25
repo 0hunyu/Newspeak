@@ -1,0 +1,30 @@
+.nav{
+  bottom: 2rem;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: scale(0.8);
+  right: 1rem;
+  
+  @include mobile {
+    position: relative;
+    flex-direction: row;
+    justify-content: center;
+    left: 0;
+    top: 0;
+    gap: 24px;
+    padding-top: 1rem;
+  }
+  
+  & button{
+    background-color: white;
+    
+    &:hover{
+      background-color: white !important;
+    }
+  }
+  & img{
+    height: 100%;
+  }
+}

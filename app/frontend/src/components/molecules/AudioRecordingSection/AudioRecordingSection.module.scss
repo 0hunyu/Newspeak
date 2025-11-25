@@ -1,0 +1,37 @@
+.container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.titleSection {
+  text-align: center;
+}
+
+.audioSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: $size-lg;
+}
+
+.recordSection {
+  display: flex;
+  justify-content: center;
+}
+
+.audioControlsContainer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  @include mobile {
+    flex-direction: row;
+    gap: $spacing-xs;
+
+    & *{
+      font-size: $text-xs;
+    }
+  }
+}

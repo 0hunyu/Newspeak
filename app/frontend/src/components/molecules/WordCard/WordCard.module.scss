@@ -1,0 +1,67 @@
+.wordCard {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 250ms ease-in-out;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: $size-xl;
+  padding: $spacing-sm;
+  box-sizing: border-box;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  width: 100%;
+  position: relative;
+}
+
+.wordText {
+  font-weight: $font-semibold;
+  color: $gray-900;
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-size: $responsive-size-word-card;
+  max-width: 100%;
+  padding: 0 $spacing-xs;
+
+  @include tablet {
+    font-size: $responsive-size-word-tablet;
+  }
+
+  @include mobile {
+    font-size: $responsive-size-word-mobile;
+  }
+}
+
+.medium {
+  aspect-ratio: 1.25 / 1;
+  min-height: $size-lg;
+
+  @include mobile {
+    min-height: $size-md;
+  }
+}
+
+.large {
+  aspect-ratio: 1.67 / 1;
+  min-height: $size-xl;
+  padding: $spacing-md;
+
+  @include mobile {
+    min-height: $size-lg;
+    padding: $spacing-sm;
+  }
+}

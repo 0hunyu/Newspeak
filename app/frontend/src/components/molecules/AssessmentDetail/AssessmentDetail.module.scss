@@ -1,0 +1,321 @@
+
+.container {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: $spacing-md;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  
+  &.contentSection {
+    flex: 1;
+    min-height: 0;
+    gap: $spacing-sm;
+
+    > .section {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+
+  &.statsSection {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+}
+
+.originalText {
+  padding: $spacing-md;
+  background-color: rgba(239, 68, 68, 0.1);
+  border-radius: $radius-md;
+  line-height: 1.4;
+  flex: 1;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: $dimension-xs;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $bg-error-light;
+    border-radius: $radius-sm;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $bg-error-medium;
+    border-radius: $radius-sm;
+
+    &:hover {
+      background: $bg-error-medium;
+    }
+  }
+}
+
+.correctedText {
+  padding: $spacing-md;
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: $radius-md;
+  line-height: 1.4;
+  flex: 1;
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar {
+    width: $dimension-xs;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $bg-success-light;
+    border-radius: $radius-sm;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $bg-success-medium;
+    border-radius: $radius-sm;
+    
+    &:hover {
+      background: $bg-success-medium;
+    }
+  }
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr;
+  gap: $spacing-md;
+  margin-top: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.errorCount {
+  color: var(--color-primary);
+}
+
+.usageStats {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.usageBar {
+  width: 100%;
+  height: $dimension-2xl;
+  background-color: var(--color-background-secondary);
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.usageProgress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  transition: width 0.5s ease;
+}
+
+.wordLists {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.wordGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.wordItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background-color: var(--color-background-secondary);
+  border-radius: $spacing-xl;
+  
+  &.unused {
+    opacity: 0.6;
+    background-color: rgba(var(--color-text-secondary-rgb), 0.1);
+  }
+}
+
+.unused {
+  filter: grayscale(100%);
+}
+
+.feedbackList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+    line-height: 1.6;
+    
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-size: $text-xl;
+    }
+  }
+}
+
+.strengthsArea, .improvementsArea {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.feedbackItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: 0;
+}
+
+.feedbackIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  font-weight: $font-bold;
+  font-size: $text-xs;
+  flex-shrink: 0;
+}
+
+.strengthsArea .feedbackIcon {
+  background-color: $success;
+  color: white;
+}
+
+.improvementsArea .feedbackIcon {
+  background-color: $warning;
+  color: white;
+}
+
+.feedbackText {
+  line-height: 1.5;
+  flex: 1;
+}
+
+.headerWithTTS {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.ttsButton {
+  flex-shrink: 0;
+}
+
+.ttsButtonWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.ttsLabel {
+  font-size: $text-xs;
+  line-height: 1.2;
+}
+
+.referenceCard {
+  margin-top: 1rem;
+  padding: $spacing-lg;
+  background-color: rgba(var(--color-primary-rgb), 0.1);
+  border: $border-thin solid $bg-primary-medium;
+  
+  p {
+    font-style: italic;
+    color: var(--color-primary);
+  }
+}
+
+.interactiveSentence {
+  font-size: $text-lg;
+  line-height: 1.6;
+  text-align: center;
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.clickableWordWrapper {
+  position: relative;
+  display: inline-block;
+  
+  &.hoveredWord .clickableWord {
+    background-color: rgba(var(--color-primary-rgb), 0.3);
+    font-weight: $font-bold;
+  }
+}
+
+.clickableWord {
+  cursor: pointer;
+  padding: $spacing-3xs $spacing-xs;
+  margin: 0 0.0625rem;
+  border-radius: $radius-sm;
+  transition: all 0.2s ease;
+  display: inline-block;
+  
+  &:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.2);
+    transform: $transform-hover;
+    font-weight: $font-bold;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: $spacing-sm $spacing-md;
+  white-space: nowrap;
+  animation: fadeIn 0.2s ease-in-out;
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-$spacing-xs); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+}
+
+.wordTooltip {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: $spacing-sm $spacing-md;
+  white-space: nowrap;
+  animation: fadeIn 0.2s ease-in-out;
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-$spacing-xs); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+}

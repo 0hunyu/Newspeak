@@ -1,0 +1,102 @@
+.container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.input {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  font-size: $text-lg;
+  font-weight: $font-medium;
+  text-align: center;
+  border: $border-normal solid $gray-300;
+  border-radius: $radius-lg;
+  background: $white;
+  transition: all 0.3s ease;
+  outline: none;
+
+  &::placeholder {
+    color: $gray-400;
+    font-weight: $font-regular;
+    font-size: $text-xs;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+  }
+
+  &:disabled {
+    background: $gray-50;
+    cursor: not-allowed;
+  }
+
+  &.correct {
+    border-color: $success;
+    background: rgba($success, 0.05);
+    animation: correctPulse 0.5s ease;
+  }
+
+  &.incorrect {
+    border-color: $error;
+    background: rgba($error, 0.05);
+    animation: shake 0.5s ease;
+  }
+}
+
+.feedback {
+  position: absolute;
+  top: calc(100% + $spacing-xs);
+  padding: $spacing-xs $spacing-md;
+  background: $white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  white-space: nowrap;
+  animation: fadeInUp 0.3s ease;
+  z-index: 10;
+}
+
+@keyframes correctPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-4px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@include mobile {
+  .input {
+    font-size: $text-base;
+    padding: $spacing-xs $spacing-sm;
+  }
+}

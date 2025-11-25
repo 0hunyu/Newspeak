@@ -1,0 +1,112 @@
+@use 'sass:color';
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  border: none;
+  border-radius: $radius-md;
+  background-color: transparent;
+  color: $gray-600;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  outline: none;
+  position: relative;
+
+  &:hover:not(.disabled) {
+    color: $primary;
+    background-color: $bg-hover-primary;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 $border-normal color.adjust($primary, $lightness: 30%);
+  }
+
+
+  &.playing {
+    color: $white;
+    background-color: $primary;
+
+    &:hover:not(.disabled) {
+      background-color: $primary-light;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.small {
+  padding: $spacing-xs $spacing-sm;
+  font-size: $text-sm;
+
+  &.icon {
+    padding: $spacing-3xs;
+    width: $size-xs;
+    height: $size-xs;
+  }
+}
+
+.medium {
+  padding: $spacing-sm $spacing-md;
+  font-size: $text-base;
+
+  &.icon {
+    padding: $spacing-xs;
+    width: $size-sm;
+    height: $size-sm;
+  }
+}
+
+.large {
+  padding: $spacing-sm $spacing-lg;
+  font-size: $text-lg;
+
+  &.icon {
+    padding: $spacing-sm;
+    width: $size-md;
+    height: $size-md;
+  }
+}
+
+.icon {
+  border-radius: 50%;
+
+  .label {
+    display: none;
+  }
+}
+
+.text {
+  border-radius: $radius-md;
+  background-color: $bg-hover-gray;
+
+  &:hover:not(.disabled) {
+    background-color: $bg-hover-primary;
+  }
+
+  &.playing {
+    background-color: $primary;
+  }
+}
+
+.both {
+  border-radius: $radius-md;
+  background-color: $bg-hover-gray;
+
+  &:hover:not(.disabled) {
+    background-color: $bg-hover-primary;
+  }
+
+  &.playing {
+    background-color: $primary;
+  }
+}
+
+.label {
+  font-weight: $font-medium;
+  white-space: nowrap;
+}

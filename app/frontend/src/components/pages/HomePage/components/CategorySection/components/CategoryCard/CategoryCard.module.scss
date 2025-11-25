@@ -1,0 +1,78 @@
+.categoryCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  background: $bg-glass-strong;
+  padding: $spacing-xl $spacing-lg;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+  backdrop-filter: blur($blur-md);
+  border: $border-thin solid rgba($gray-200, 0.3);
+  width: $container-xs;
+  height: 21.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  @include mobile {
+    max-width: 10rem;
+    padding: $spacing-lg $spacing-md;
+  }
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    background: $white;
+    transform: none;
+  }
+}
+
+.categoryIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+  height: $size-lg;
+
+  img {
+    max-height: 100%;
+    max-width: $size-xl;
+    object-fit: contain;
+  }
+
+  @include mobile {
+    height: $size-md;
+
+    img {
+      max-width: $spacing-3xl;
+    }
+  }
+}
+
+.categoryName {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $gray-800;
+
+  @include mobile {
+    font-size: $text-base;
+  }
+}
+
+.categoryKeywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2xs;
+  justify-content: center;
+}
+
+.keyword {
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  padding: $spacing-3xs $spacing-2xs;
+  border-radius: $radius-sm;
+}

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 API 테스트 - NewSpeaking</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #666;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #555;
+        }
+        
+        .api-section {
+            margin-bottom: 3rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .api-header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .api-content {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .method-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .post { background: #28a745; }
+        .get { background: #007bff; }
+        .delete { background: #dc3545; }
+        .patch { background: #fd7e14; }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .success { border-color: #28a745; background-color: #d4edda; }
+        .error { border-color: #dc3545; background-color: #f8d7da; }
+        
+        .example-section {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .example-section h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+        
+        .example-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #495057;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="nav-link">← 메인 페이지로 돌아가기</a>
+            <h1>📚 학습 API 테스트</h1>
+            <p>LearnController와 LearningHistoryController의 모든 API를 테스트할 수 있습니다</p>
+        </div>
+
+        <!-- 1. 답변 제출 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge post">POST</span>
+                /api/v1/learn/answer-submit - 답변 제출 (멀티파트 폼 데이터)
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Request Body (FormData)</h4>
+                    <div class="example-code">meta: {
+  "newsCategory": "sports",
+  "level": "beginner",
+  "keyword": "test, sample, api",
+  "words": ["apple", "banana", "cherry"]
+}
+speechAnswer: File (audio file)</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "답변 제출 성공",
+  "data": {
+    "learningRecordId": 123,
+    "processedAt": "2024-12-11T15:30:00Z"
+  }
+}</div>
+                </div>
+                
+                <form id="answerSubmitForm">
+                    <div class="form-group">
+                        <label for="voiceFile">음성 파일 (필수)</label>
+                        <input type="file" id="voiceFile" accept="audio/*" required>
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('answerSubmitResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="answerSubmitResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 키워드 조회 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/learn/keyword - 키워드 조회
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Query Parameters</h4>
+                    <div class="example-code">category=business&subCategory=finance&difficulty=HIGH&count=5</div>
+                </div>
+
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "키워드 조회에 성공했습니다.",
+  "data": {
+    "words": [
+      "investment",
+      "portfolio",
+      "dividend",
+      "market",
+      "capital"
+    ]
+  }
+}</div>
+                </div>
+
+                <form id="keywordForm">
+                    <div class="form-group">
+                        <label for="category">카테고리 (필수)</label>
+                        <select id="category" required>
+                            <option value="">카테고리를 선택하세요</option>
+                            <option value="business">business (비즈니스)</option>
+                            <option value="entertainment">entertainment (연예)</option>
+                            <option value="politics">politics (정치)</option>
+                            <option value="sport">sport (스포츠)</option>
+                            <option value="technology">technology (기술)</option>
+                            <option value="world">world (세계)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subCategory">하위 카테고리 (필수)</label>
+                        <input type="text" id="subCategory" placeholder="예: finance, football, ai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="difficulty">난이도 (필수)</label>
+                        <select id="difficulty" required>
+                            <option value="">난이도를 선택하세요</option>
+                            <option value="LOW">LOW (낮음)</option>
+                            <option value="MEDIUM">MEDIUM (보통)</option>
+                            <option value="HIGH">HIGH (높음)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="count">키워드 개수 (0-12)</label>
+                        <input type="number" id="count" min="0" max="12" value="5" required>
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('keywordResult')">결과 초기화</button>
+                </form>
+
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="keywordResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 월별 학습 기록 조회 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/learning-history/monthly - 월별 학습 기록 조회
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Query Parameters</h4>
+                    <div class="example-code">yearMonth=2024-09</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "월별 학습 기록 조회 성공",
+  "data": {
+    "yearMonth": "2024-09",
+    "totalRecords": 15,
+    "records": [...학습 기록 배열...]
+  }
+}</div>
+                </div>
+                
+                <form id="monthlyForm">
+                    <div class="form-group">
+                        <label for="yearMonth">조회할 년월 (YYYY-MM)</label>
+                        <input type="month" id="yearMonth" value="2024-09" required>
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('monthlyResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="monthlyResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 일별 학습 기록 조회 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/learning-history/daily - 일별 학습 기록 조회
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Query Parameters</h4>
+                    <div class="example-code">date=2024-09-12</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "일별 학습 기록 조회 성공",
+  "data": {
+    "date": "2024-09-12",
+    "totalRecords": 3,
+    "records": [...학습 기록 배열...]
+  }
+}</div>
+                </div>
+                
+                <form id="dailyForm">
+                    <div class="form-group">
+                        <label for="dailyDate">조회할 날짜 (YYYY-MM-DD)</label>
+                        <input type="date" id="dailyDate" value="2024-09-12" required>
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('dailyResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="dailyResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 학습 기록 상세 조회 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/learning-history/{id} - 학습 기록 상세 조회
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Path Parameter</h4>
+                    <div class="example-code">id=1</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "학습 기록 상세 조회 성공",
+  "data": {
+    "id": 1,
+    "newsCategory": "sports",
+    "level": "beginner",
+    "submittedAt": "2024-09-12T10:30:00Z",
+    ...학습 기록 상세 정보...
+  }
+}</div>
+                </div>
+                
+                <form id="detailForm">
+                    <div class="form-group">
+                        <label for="learningHistoryId">학습 기록 ID</label>
+                        <input type="number" id="learningHistoryId" value="1" required>
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('detailResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="detailResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 도메인 가져오기 함수
+        function getApiDomain() {
+            return localStorage.getItem('apiDomain') || 'http://localhost:8080';
+        }
+
+        // 공통 함수들
+        function clearResult(resultId) {
+            document.getElementById(resultId).textContent = '결과가 여기에 표시됩니다.';
+            document.getElementById(resultId).className = 'result-box';
+        }
+
+        function displayResult(resultId, data, isSuccess) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = JSON.stringify(data, null, 2);
+            resultElement.className = `result-box ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        function displayError(resultId, error) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = `Error: ${error.message || error}`;
+            resultElement.className = 'result-box error';
+        }
+
+        // 페이지 로드 시 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            // 현재 날짜로 초기값 설정
+            const today = new Date();
+            document.getElementById('dailyDate').value = today.toISOString().split('T')[0];
+            document.getElementById('yearMonth').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+        });
+
+        // 1. 답변 제출 API 테스트
+        document.getElementById('answerSubmitForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const voiceFile = document.getElementById('voiceFile').files[0];
+            if (!voiceFile) {
+                alert('음성 파일을 선택해주세요.');
+                return;
+            }
+            
+            const url = `${getApiDomain()}/api/v1/learn/answer-submit`;
+            
+            try {
+                // FormData 생성 (새로운 형식)
+                const fd = new FormData();
+                
+                // meta 데이터를 JSON Blob으로 생성
+                fd.append("meta", new Blob([JSON.stringify({
+                    newsCategory: "sports",
+                    level: "beginner", 
+                    keyword: "test, sample, api",
+                    words: ["apple", "banana", "cherry"]
+                })], { type: "application/json" }));
+                
+                // 음성 파일 추가
+                fd.append("speechAnswer", voiceFile);
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: fd
+                });
+                
+                const data = await response.json();
+                displayResult('answerSubmitResult', data, response.ok);
+            } catch (error) {
+                displayError('answerSubmitResult', error);
+            }
+        });
+
+        // 2. 키워드 조회 API 테스트
+        document.getElementById('keywordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const category = document.getElementById('category').value;
+            const subCategory = document.getElementById('subCategory').value;
+            const difficulty = document.getElementById('difficulty').value;
+            const count = document.getElementById('count').value;
+
+            const params = new URLSearchParams({
+                category: category,
+                subCategory: subCategory,
+                difficulty: difficulty,
+                count: count
+            });
+
+            const url = `${getApiDomain()}/api/v1/learn/keyword?${params}`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                displayResult('keywordResult', data, response.ok);
+            } catch (error) {
+                displayError('keywordResult', error);
+            }
+        });
+
+        // 3. 월별 학습 기록 조회 API 테스트
+        document.getElementById('monthlyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const yearMonth = document.getElementById('yearMonth').value;
+            const url = `${getApiDomain()}/api/v1/learning-history/monthly?yearMonth=${yearMonth}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                displayResult('monthlyResult', data, response.ok);
+            } catch (error) {
+                displayError('monthlyResult', error);
+            }
+        });
+
+        // 3. 일별 학습 기록 조회 API 테스트
+        document.getElementById('dailyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const date = document.getElementById('dailyDate').value;
+            const url = `${getApiDomain()}/api/v1/learning-history/daily?date=${date}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                displayResult('dailyResult', data, response.ok);
+            } catch (error) {
+                displayError('dailyResult', error);
+            }
+        });
+
+        // 4. 일별 학습 기록 조회 API 테스트
+        document.getElementById('dailyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const date = document.getElementById('dailyDate').value;
+            const url = `${getApiDomain()}/api/v1/learning-history/daily?date=${date}`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                displayResult('dailyResult', data, response.ok);
+            } catch (error) {
+                displayError('dailyResult', error);
+            }
+        });
+
+        // 5. 학습 기록 상세 조회 API 테스트
+        document.getElementById('detailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const id = document.getElementById('learningHistoryId').value;
+            const url = `${getApiDomain()}/api/v1/learning-history/${id}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                displayResult('detailResult', data, response.ok);
+            } catch (error) {
+                displayError('detailResult', error);
+            }
+        });
+    </script>
+</body>
+</html>

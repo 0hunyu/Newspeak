@@ -1,0 +1,307 @@
+.card {
+  position: relative;
+  width: $container-sm;
+  height: $container-md;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  background: white;
+  border: $border-thin solid $gray-200;
+  border-radius: $spacing-lg;
+  box-shadow: $shadow-lg;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.favoriteButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: $spacing-sm;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: $bg-warning-light;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  text-align: center;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.wordText {
+  font-size: $text-3xl;
+  font-weight: $font-bold;
+  color: $gray-900;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+  max-width: 100%;
+  line-height: 1.1;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.pronunciationRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+  height: 35px;
+  margin: 0;
+  padding: 0;
+}
+
+.ttsButton {
+  flex-shrink: 0;
+}
+
+.pronunciation {
+  font-size: $text-lg;
+  color: $gray-600;
+  font-style: italic;
+  font-weight: $font-medium;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.meaning {
+  font-size: $text-lg;
+  color: $gray-700;
+  font-weight: $font-medium;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: $spacing-xs;
+  overflow: hidden;
+}
+
+.recordingSection {
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.analysisSection {
+  width: 100%;
+  margin-top: auto;
+  padding: $spacing-sm;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  height: 120px;
+}
+
+.reRecordButton {
+  background: $primary;
+  color: white;
+  border: none;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-top: $spacing-xs;
+
+  &:hover {
+    background: $primary-dark;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.loadingSection {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg $spacing-sm;
+  gap: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.loadingSpinner {
+  width: $spacing-xl;
+  height: $spacing-xl;
+  border: $border-thick solid $gray-200;
+  border-top: $border-thick solid $primary;
+  border-radius: $radius-full;
+  animation: spin 1s linear infinite;
+}
+
+.loadingText {
+  color: $gray-600;
+  font-size: $text-sm;
+}
+
+.wordInput,
+.meaningInput {
+  width: 80%;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.wordInput {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.hintButton {
+  padding: $spacing-xs $spacing-md;
+  font-size: $text-sm;
+  color: $gray-600;
+  background: transparent;
+  cursor: pointer;
+  transform: none;
+  box-shadow: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $gray-900 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  &:active {
+    transform: none !important;
+  }
+}
+
+.meaningInput {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding: $spacing-xs;
+  width: 60%;
+  max-width: 200px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes successGlow {
+  0% {
+    box-shadow: $shadow-lg;
+  }
+  50% {
+    box-shadow: 0 0 25px rgba($primary, 0.6), 0 0 35px rgba($primary, 0.4), $shadow-lg;
+  }
+  100% {
+    box-shadow: $shadow-lg;
+  }
+}
+
+@keyframes errorGlow {
+  0% {
+    box-shadow: $shadow-lg;
+  }
+  50% {
+    box-shadow: 0 0 25px rgba($warning, 0.6), 0 0 35px rgba($warning, 0.4), $shadow-lg;
+  }
+  100% {
+    box-shadow: $shadow-lg;
+  }
+}
+
+.success {
+  animation: successGlow 1.5s ease-in-out;
+}
+
+.error {
+  animation: errorGlow 1.5s ease-in-out;
+}
+
+@include mobile {
+  .card {
+    width: $container-xs;
+    height: $container-sm;
+    padding: $spacing-sm;
+    gap: $spacing-xs;
+  }
+
+  .content {
+    gap: 0;
+  }
+
+  .wordText {
+    font-size: $text-xl;
+    height: 35px;
+  }
+
+  .wordInput {
+    height: 35px;
+  }
+
+  .pronunciation {
+    font-size: $text-sm;
+  }
+
+  .pronunciationRow {
+    height: 25px;
+    gap: $spacing-xs;
+  }
+
+  .meaning {
+    font-size: $text-base;
+    height: 35px;
+    padding: $spacing-xs;
+  }
+
+  .meaningInput {
+    height: 35px;
+  }
+
+  .analysisSection {
+    height: 100px;
+    padding: $spacing-xs;
+  }
+}

@@ -1,0 +1,21 @@
+.container {
+  width: 100%;
+  max-width: $container-md;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border-radius: $radius-lg;
+  //backdrop-filter: blur($blur-sm);
+  border: $border-thin solid $bg-glass-light;
+  box-sizing: border-box;
+
+  @include mobile {
+    max-width: $container-sm;
+  }
+}
+
+.canvas {
+  border-radius: $radius-md;
+  filter: drop-shadow($shadow-sm);
+}

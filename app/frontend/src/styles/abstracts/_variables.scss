@@ -1,0 +1,170 @@
+@use 'sass:color';
+
+// Colors - Primary
+$primary: #5A52CC;
+$primary-light: #7872E0;
+$primary-dark: #3C3799;
+
+// Colors - Secondary
+$success: #4ECDC4;
+$warning: #F59E0B;
+$error: #EF4444;
+$info: #4A90E2;
+
+// Colors - Neutral
+$white: #FFFFFF;
+$gray-50: #FAFAFA;
+$gray-100: #F8F9FA;
+$gray-200: #E9ECEF;
+$gray-300: #DEE2E6;
+$gray-400: #CED4DA;
+$gray-500: #ADB5BD;
+$gray-600: #6C757D;
+$gray-700: #495057;
+$gray-800: #343A40;
+$gray-900: #212529;
+$black: #000000;
+
+// Background
+$bg-primary: #F5F7FF;
+$bg-dark: #E8EBFF;
+
+// Social
+$kakao: #FEE500;
+$kakao-text: #000000;
+
+// Typography - Font Sizes
+$text-3xs: 0.55rem;
+$text-2xs: 0.625rem;
+$text-xs: 0.75rem;    // 12px
+$text-sm: 0.875rem;   // 14px
+$text-base: 1rem;     // 16px
+$text-lg: 1.125rem;   // 18px
+$text-xl: 1.25rem;    // 20px
+$text-2xl: 1.5rem;    // 24px
+$text-3xl: 1.875rem;  // 30px
+$text-4xl: 2.25rem;   // 36px
+$text-5xl: 3rem;      // 48px
+
+$font-light: 300;     // 라이트
+$font-regular: 400;   // 일반 (기본)
+$font-medium: 500;    // 미디엄
+$font-semibold: 600;  // 세미볼드
+$font-bold: 700;      // 볼드
+$font-black: 900;     // 블랙 (최대 굵기)
+
+// Spacing
+$spacing-3xs: 0.125rem;  // 2px
+$spacing-2xs: 0.1875rem; // 3px
+$spacing-xs: 0.25rem;    // 4px
+$spacing-sm: 0.5rem;     // 8px
+$spacing-md: 1rem;       // 16px
+$spacing-lg: 1.5rem;     // 24px
+$spacing-xl: 2rem;       // 32px
+$spacing-2xl: 3rem;      // 48px
+$spacing-3xl: 4rem;      // 64px
+$spacing-4xl: 5rem;      // 80px
+$spacing-5xl: 6rem;      // 96px
+
+// Radius
+$radius-sm: 0.25rem;    // 4px
+$radius-md: 0.5rem;     // 8px
+$radius-lg: 0.75rem;    // 12px
+$radius-xl: 1rem;       // 16px
+$radius-full: 9999px;   // Fully rounded
+
+// Component Sizes
+$size-xs: 1.5rem;      // 24px
+$size-sm: 2.25rem;     // 36px
+$size-md: 3rem;        // 48px
+$size-lg: 3.75rem;     // 60px
+$size-xl: 5rem;        // 80px
+
+// Container Sizes
+$container-xs: 18.75rem;  // 300px
+$container-sm: 20rem;     // 320px
+$container-md: 25rem;     // 400px
+$container-lg: 48rem;     // 768px
+$container-xl: 90vw;     // 1440px
+
+// Border Widths
+$border-thin: 0.0625rem;    // 1px
+$border-normal: 0.125rem;   // 2px
+$border-thick: 0.1875rem;   // 3px
+
+// Common Dimensions
+$dimension-xs: 0.25rem;     // 4px
+$dimension-sm: 0.5rem;      // 8px
+$dimension-md: 0.75rem;     // 12px
+$dimension-lg: 1rem;        // 16px
+$dimension-xl: 1.25rem;     // 20px
+$dimension-2xl: 1.5rem;     // 24px
+
+// Layout Containers
+$layout-xs: 12.5rem;        // 200px
+$layout-sm: 18.75rem;       // 300px
+$layout-md: 31.25rem;       // 500px
+$layout-lg: 47rem;          // 752px
+$layout-xl: 75rem;          // 1200px
+$layout-2xl: 90rem;         // 1440px
+
+// Responsive Typography
+$responsive-heading-xl: clamp($text-3xl, 6vw, $text-5xl);
+$responsive-heading-lg: clamp($text-2xl, 5vw, $text-4xl);
+$responsive-heading-md: clamp($text-xl, 4vw, $text-3xl);
+$responsive-heading-sm: clamp($text-lg, 3vw, $text-2xl);
+$responsive-body: clamp($text-sm, 2vw, $text-lg);
+
+// Additional Responsive Typography
+$responsive-text-dynamic-xl: clamp($text-2xl, 4vw, $text-3xl);
+$responsive-text-dynamic-lg: clamp($text-lg, 5.5vw, $text-2xl);
+$responsive-text-dynamic-md: clamp($text-sm, 2.5vw, $text-base);
+$responsive-text-dynamic-sm: clamp($text-xs, 3.5vw, $text-sm);
+$responsive-text-mobile-xs: clamp(0.6rem, 3vw, $text-xs);
+$responsive-text-mobile-sm: clamp(0.75rem, 2vw, $text-xs);
+
+// Responsive Spacing
+$responsive-padding-container: clamp($spacing-sm, 2vw, $spacing-md);
+$responsive-padding-large: clamp($spacing-2xl, 3vw, $spacing-3xl);
+$responsive-gap-dynamic: clamp($spacing-md, 1vw, $spacing-2xl);
+$responsive-gap-small: clamp($spacing-xs, 0.5vw, $spacing-sm);
+$responsive-gap-medium: clamp($spacing-sm, 1vw, $spacing-md);
+
+// Responsive Heights & Sizes
+$responsive-height-dynamic: clamp(3.75rem, 8vh, 5rem);
+$responsive-size-word-card: clamp(0.65rem, 1.5vw + 0.25rem, 1rem);
+$responsive-size-word-tablet: clamp(0.6rem, 1.8vw + 0.2rem, 0.9rem);
+$responsive-size-word-mobile: clamp(0.55rem, 2vw + 0.15rem, 0.8rem);
+
+// Background System - Glass Effects (표준 투명도)
+$bg-glass-light: rgba(255, 255, 255, 0.7);      // 70% 투명도
+$bg-glass-medium: rgba(255, 255, 255, 0.8);     // 80% 투명도  
+$bg-glass-strong: rgba(255, 255, 255, 0.9);     // 90% 투명도
+
+// Background System - State Colors (10% 투명도)
+$bg-primary-light: rgba(108, 99, 255, 0.1);     // Primary 10%
+$bg-success-light: rgba(76, 205, 196, 0.1);     // Success 10%
+$bg-warning-light: rgba(245, 158, 11, 0.1);     // Warning 10%
+$bg-error-light: rgba(239, 68, 68, 0.1);        // Error 10%
+$bg-info-light: rgba(74, 144, 226, 0.1);        // Info 10%
+
+// Background System - State Colors (20% 투명도)
+$bg-primary-medium: rgba(108, 99, 255, 0.2);    // Primary 20%
+$bg-success-medium: rgba(76, 205, 196, 0.2);    // Success 20%
+$bg-warning-medium: rgba(245, 158, 11, 0.2);    // Warning 20%
+$bg-error-medium: rgba(239, 68, 68, 0.2);       // Error 20%
+$bg-info-medium: rgba(74, 144, 226, 0.2);       // Info 20%
+
+// Background System - Hover States (표준 호버)
+$bg-hover-primary: rgba(108, 99, 255, 0.1);     // Primary hover
+$bg-hover-light: rgba(248, 249, 250, 1);        // Light hover
+$bg-hover-gray: rgba(206, 212, 218, 1);         // Gray hover
+
+// Shadow & Effect Values
+$shadow-sm: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+$shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+$shadow-lg: 0 0.5rem 2rem rgba(31, 38, 135, 0.15);
+$shadow-hover: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+$blur-sm: 0.625rem;
+$blur-md: 0.75rem;
+$transform-hover: translateY(-0.125rem);

@@ -1,0 +1,1 @@
+export { NewsShadowingPage } from './NewsShadowingPage';

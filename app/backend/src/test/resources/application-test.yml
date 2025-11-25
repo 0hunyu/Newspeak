@@ -1,0 +1,63 @@
+spring:
+  # 테스트용 H2 DB 설정
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # H2 콘솔
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true
+    
+  # Redis 설정 (테스트용) - 실패해도 계속 진행
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 1000ms
+      lettuce:
+        pool:
+          max-active: 2
+          max-idle: 2
+          min-idle: 0
+          max-wait: 1000ms
+          
+  # Bean override 허용 (테스트용)
+  main:
+    allow-bean-definition-overriding: true
+    
+  # 테스트 환경에서 순환 참조 허용
+  allow-circular-references: true
+
+# JWT 설정 (테스트용)
+jwt:
+  secret: test-secret-key-for-jwt-token-generation-minimum-256-bits-long-enough-for-testing-purposes-only
+  access-token-validity: 3600000
+  refresh-token-validity: 604800000
+
+# 카카오 설정 (테스트용)
+kakao:
+  client-id: test_client_id
+  client-secret: test_client_secret
+  token-url: https://kauth.kakao.com/oauth/token
+  user-info-url: https://kapi.kakao.com/v2/user/me
+
+# 로깅 설정
+logging:
+  level:
+    com.ssafy: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    redis.clients.jedis: ERROR
+    org.springframework.data.redis: ERROR

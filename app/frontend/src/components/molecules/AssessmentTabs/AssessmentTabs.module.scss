@@ -1,0 +1,93 @@
+.container {
+  width: 100%;
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tabs {
+  display: flex;
+  background-color: $gray-100;
+  border-bottom: $border-thin solid $gray-300;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  
+  @include mobile {
+    justify-content: stretch;
+  }
+}
+
+.tab {
+  flex: 1;
+  min-width: 7.5rem;
+  padding: $spacing-sm $spacing-md;
+  background-color: $white;
+  border: none;
+  border-right: $border-thin solid $gray-200;
+  border-bottom: $border-thin solid $gray-200;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:last-child {
+    border-right: none;
+  }
+  
+  &:hover {
+    background-color: $gray-50;
+  }
+  
+  &.active {
+    background-color: $primary;
+    color: $white;
+    font-weight: $font-bold;
+    
+    * {
+      color: $white !important;
+      font-weight: $font-bold;
+    }
+  }
+}
+
+
+.tabContentArea {
+  flex: 1;
+  padding: $spacing-xl;
+  overflow-y: auto;
+  background-color: $white;
+  height: 100%;
+  min-height: 0;
+  
+  @include mobile {
+    padding: $spacing-md;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.tabContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.score {
+  font-weight: $font-bold;
+  
+  &.excellent {
+    color: $success;
+  }
+  
+  &.good {
+    color: $warning;
+  }
+  
+  &.needsWork {
+    color: $warning;
+  }
+}

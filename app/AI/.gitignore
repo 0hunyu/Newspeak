@@ -1,0 +1,69 @@
+# ------------------------
+# Python / FastAPI 기본
+# ------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+
+# 가상환경
+.venv/
+venv/
+ENV/
+env/
+
+# 빌드 / 배포 산출물
+dist/
+build/
+*.egg
+*.log
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# OS 별 불필요 파일
+.DS_Store
+Thumbs.db
+
+# ------------------------
+# AI/ML 관련
+# ------------------------
+# 모델 체크포인트, 캐시, 다운로드 파일
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+
+# HuggingFace / Transformers 캐시
+.huggingface/
+transformers_cache/
+~/.cache/huggingface/
+
+# PyTorch / Tensorflow 캐시
+~/.torch/
+~/.keras/
+~/.nv/
+
+# ------------------------
+# FastAPI / Uvicorn 런타임
+# ------------------------
+# 자동 생성된 DB / SQLite 파일
+*.db
+*.sqlite3
+
+# Uvicorn PID / log
+*.pid
+*.log
+
+# ------------------------
+# 환경 설정
+# ------------------------
+.env
+*.env
+.env.*

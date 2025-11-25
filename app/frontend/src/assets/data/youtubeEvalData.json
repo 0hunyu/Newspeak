@@ -1,0 +1,663 @@
+{
+    "success": true,
+    "message": "채점이 완료되었습니다.",
+    "data": {
+        "jsonData": {
+            "overall_score": 96.2,
+            "recognized_text": {
+                "whisper": "I am a mother and a Ganmen.",
+                "wav2vec": "I AM A MOTHER AND A GAMEN"
+            },
+            "word_analysis": [
+                {
+                    "answer": "i",
+                    "submit": "i",
+                    "score": 100.0,
+                    "feedback": "완벽합니다",
+                    "phonemes": [
+                        {
+                            "target": "aɪ",
+                            "actual": "aɪ",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "am",
+                    "submit": "am",
+                    "score": 10.0,
+                    "feedback": "완벽합니다",
+                    "phonemes": [
+                        {
+                            "target": "æ",
+                            "actual": "æ",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "a",
+                    "submit": "a",
+                    "score": 100.0,
+                    "feedback": "완벽합니다",
+                    "phonemes": [
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "mother",
+                    "submit": "mother",
+                    "score": 100.0,
+                    "feedback": "완벽합니다",
+                    "phonemes": [
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ð",
+                            "actual": "ð",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ɚ",
+                            "actual": "ɚ",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "and",
+                    "submit": "and",
+                    "score": 100.0,
+                    "feedback": "완벽합니다",
+                    "phonemes": [
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "d",
+                            "actual": "d",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "a",
+                    "submit": "a",
+                    "score": 100.0,
+                    "feedback": "완벽합니다",
+                    "phonemes": [
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                },
+                {
+                    "answer": "ganmen",
+                    "submit": "gamen",
+                    "score": 73.3,
+                    "feedback": "좋습니다",
+                    "phonemes": [
+                        {
+                            "target": "g",
+                            "actual": "g",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "æ",
+                            "actual": "eɪ",
+                            "score": 10.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "?",
+                            "score": 30.0,
+                            "feedback": "더 연습이 필요합니다"
+                        },
+                        {
+                            "target": "m",
+                            "actual": "m",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "ə",
+                            "actual": "ə",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        },
+                        {
+                            "target": "n",
+                            "actual": "n",
+                            "score": 100.0,
+                            "feedback": "완벽합니다"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

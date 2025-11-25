@@ -1,0 +1,33 @@
+.logo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 250ms ease-in-out;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.logoFull {
+  height: $spacing-xl; // 32px
+  width: auto;
+  max-width: $layout-xs; // 200px
+  object-fit: contain;
+  display: block;
+  
+  @include mobile {
+    display: none;
+  }
+}
+
+.logoIcon {
+  height: $spacing-xl; // 32px
+  width: auto;
+  object-fit: contain;
+  display: none;
+  
+  @include mobile {
+    display: block;
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPA 점수 API 테스트 - NewSpeaking</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #666;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #555;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+        
+        .empty-state h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="nav-link">← 메인 페이지로 돌아가기</a>
+            <h1>🎯 IPA 점수 API 테스트</h1>
+            <p>IPAScoreController의 모든 API를 테스트할 수 있습니다</p>
+        </div>
+
+        <div class="empty-state">
+            <h2>🚧 개발 중입니다</h2>
+            <p>IPA 점수 관련 API는 현재 개발 중입니다.<br>
+            구현 완료 후 테스트 기능이 제공될 예정입니다.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 도메인 가져오기 함수
+        function getApiDomain() {
+            return localStorage.getItem('apiDomain') || 'http://localhost:8080';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wordsContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  border-radius: $radius-md;
+  background-color: rgba(var(--color-background-rgb), 0.5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: $dimension-md;
+  justify-content: center;
+  align-content: center;
+  
+  &::-webkit-scrollbar {
+    width: $dimension-sm;
+    display: block;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $gray-200;
+    border-radius: $radius-sm;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $primary;
+    border-radius: $radius-sm;
+    
+    &:hover {
+      background: $primary-dark;
+    }
+  }
+}
+
+.wordPair {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-3xs;
+}
+
+.answerText {
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    .answerWord {
+      font-weight: $font-black;
+      color: $primary;
+      transform: translateY(-$border-thin);
+    }
+  }
+}
+
+.answerWord {
+  color: $info;
+  transition: all 0.2s ease;
+}
+
+.submitText {
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+  
+  &.excellent {
+    color: $success;
+  }
+  
+  &.good {
+    color: $warning;
+  }
+  
+  &.needsWork {
+    color: $error;
+  }
+}
+
+.submitWordWrapper {
+  cursor: pointer;
+}
+
+.phonemePopup {
+  position: relative;
+  min-width: $container-sm;
+  padding: $spacing-md;
+  animation: fadeIn 0.2s ease-out;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -$dimension-xs;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: $dimension-xs solid transparent;
+    border-right: $dimension-xs solid transparent;
+    border-top: $dimension-xs solid rgba(255, 255, 255, 0.7);
+  }
+  
+  &.below::after {
+    bottom: auto;
+    top: -$dimension-xs;
+    border-top: none;
+    border-bottom: $dimension-xs solid rgba(255, 255, 255, 0.7);
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.phonemeHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+  padding-bottom: $spacing-xs;
+  border-bottom: $border-thin solid $gray-200;
+  
+  .excellent { color: $success; }
+  .good { color: $warning; }
+  .needsWork { color: $error; }
+}
+
+.phonemeChart {
+  padding: 0;
+  border-radius: $radius-sm;
+}
+
+.chartSvg {
+  width: 100%;
+  height: $layout-sm;
+  display: block;
+}
+
+.chartLine {
+  fill: none;
+  stroke: $primary;
+  stroke-width: $border-normal;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chartPoint {
+  fill: white;
+  stroke-width: $border-normal;
+  
+  &.excellent { 
+    stroke: $success;
+    fill: $success;
+  }
+  &.good { 
+    stroke: $warning;
+    fill: $warning;
+  }
+  &.needsWork { 
+    stroke: $error;
+    fill: $error;
+  }
+}
+
+.phonemeLabel {
+  font-family: monospace;
+  font-size: $text-xs;
+}
+
+.noPhonemeData {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback {
+  text-align: center;
+  margin-top: $spacing-md;
+  padding-top: $spacing-sm;
+  border-top: $border-thin solid $gray-200;
+  line-height: 1.5;
+}

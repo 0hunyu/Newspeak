@@ -1,0 +1,105 @@
+.heroSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4xl $spacing-2xl;
+  position: relative;
+  background: linear-gradient(135deg, $bg-primary 0%, $bg-dark 100%);
+
+  @include mobile {
+    padding: $spacing-2xl $spacing-lg;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-2xl;
+  z-index: 10;
+  position: relative;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+}
+
+.newsText {
+  font-style: italic;
+  position: relative;
+}
+
+.newsTitle {
+  font-style: italic;
+  font-size: $text-5xl;
+  font-weight: $font-bold;
+  margin: 0;
+  color: $primary;
+}
+
+.newsLetters {
+  font-style: italic;
+}
+
+.sLetter {
+  font-style: italic;
+}
+
+.peakingText {
+  position: relative;
+  overflow: hidden;
+  margin-left: -0.1em;
+}
+
+.peakingTitle {
+  font-size: $text-5xl;
+  font-weight: $font-bold;
+  margin: 0;
+  color: $primary;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin-top: -$spacing-lg;
+}
+
+.scrollHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-2xl;
+}
+
+.scrollArrow {
+  font-size: $text-2xl;
+  color: $primary;
+}
+
+// Floating Words
+.floatingWordsContainer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floatingWord {
+  position: absolute;
+  font-size: $text-lg;
+  color: rgba($primary-light, 0.3);
+  font-weight: $font-medium;
+  user-select: none;
+
+  &:nth-child(1) { left: 10%; top: 20%; }
+  &:nth-child(2) { left: 80%; top: 30%; }
+  &:nth-child(3) { left: 20%; top: 60%; }
+  &:nth-child(4) { right: 20%; top: 40%; }
+  &:nth-child(5) { left: 60%; top: 70%; }
+  &:nth-child(6) { right: 30%; top: 80%; }
+}

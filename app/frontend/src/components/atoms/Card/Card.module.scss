@@ -1,0 +1,34 @@
+.card {
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  transition: all 250ms ease-in-out;
+}
+
+.default {
+  background-color: $white;
+  border: $border-thin solid $gray-200;
+  
+  &:hover {
+    box-shadow: $shadow-sm;
+  }
+}
+
+.glass {
+  background: $bg-glass-light;
+  backdrop-filter: blur($blur-sm);
+  -webkit-backdrop-filter: blur($blur-sm);
+  border: $border-thin solid rgba(255, 255, 255, 0.3);
+  box-shadow: $shadow-sm;
+  
+  &:hover {
+    background: $bg-glass-medium;
+  }
+}
+
+.selected {
+  background: $bg-glass-light;
+  backdrop-filter: blur($blur-sm);
+  -webkit-backdrop-filter: blur($blur-sm);
+  border: $border-normal solid $primary;
+  box-shadow: $shadow-sm;
+}

@@ -1,0 +1,87 @@
+.deckContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+  
+  :global(.swiper-slide) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include mobile {
+      width: $container-xs;
+      height: $container-sm;
+    }
+  }
+
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) {
+    color: $primary;
+    width: 35px;
+    height: 35px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 1);
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    
+    @include mobile {
+      display: none;
+    }
+  }
+  
+  :global(.swiper-button-prev) {
+    left: 20px;
+  }
+  
+  :global(.swiper-button-next) {
+    right: 20px;
+  }
+}
+
+.swiperSlide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $container-sm;
+  
+  @include mobile {
+    width: $container-xs;
+  }
+}
+
+.card {
+  width: $container-sm;
+  height: $container-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  @include mobile {
+    width: $container-xs;
+    height: $container-sm;
+  }
+  
+  &.cardInactive {
+    pointer-events: none;
+    user-select: none;
+    
+    * {
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+}

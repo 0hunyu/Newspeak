@@ -1,0 +1,51 @@
+.buttonContainer {
+  position: fixed;
+  bottom: $spacing-2xl;
+  left: $spacing-2xl;
+  z-index: 9998;
+  
+  &:hover .settingsCard {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.settingsButton {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  background-color: $white;
+  border: 1px solid $gray-200;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media mobile {
+  .buttonContainer {
+    bottom: $spacing-xl;
+    left: $spacing-xl;
+  }
+  
+  .settingsButton {
+    width: 48px;
+    height: 48px;
+  }
+}

@@ -1,0 +1,22 @@
+# FastAPI & Server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# AI & ML Models
+openai-whisper==20231117
+transformers==4.35.0
+torch==2.1.0
+
+# Audio & Data Processing
+librosa==0.10.1
+numpy==1.24.3
+
+# Others
+g2p-en==2.1.0
+openai>=1.0.0
+
+python-dotenv==1.0.1
+python-multipart
+
+youtube-transcript-api==1.2.2

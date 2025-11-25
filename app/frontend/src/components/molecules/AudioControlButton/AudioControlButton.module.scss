@@ -1,0 +1,198 @@
+@use 'sass:color';
+
+.audioControlButton {
+  position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 250ms ease-in-out;
+
+  &:hover:not(.active):not(.disabled) {
+    transform: scale(1.05);
+  }
+
+  &:active:not(.active):not(.disabled) {
+    transform: scale(0.95);
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// 크기 variants
+.large {
+  width: 5rem;
+  height: 5rem;
+
+  @include tablet {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  @include mobile {
+    width: 3.5rem;
+    height: 3.5rem;
+    min-width: 3.5rem;
+    min-height: 3.5rem;
+    max-width: 3.5rem;
+    max-height: 3.5rem;
+    aspect-ratio: 1;
+  }
+}
+
+.medium {
+  width: 4rem;
+  height: 4rem;
+
+  @include tablet {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  @include mobile {
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    min-height: 3rem;
+    max-width: 3rem;
+    max-height: 3rem;
+    aspect-ratio: 1;
+  }
+}
+
+.small {
+  width: 3rem;
+  height: 3rem;
+
+  @include tablet {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  @include mobile {
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    max-width: 2rem;
+    max-height: 2rem;
+    aspect-ratio: 1;
+  }
+}
+
+.outerRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-full;
+  padding: $spacing-xs;
+  box-shadow: $shadow-sm;
+  transition: all 250ms ease-in-out;
+}
+
+.innerCircle {
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-full;
+  background: $white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 250ms ease-in-out;
+}
+
+// Mode variants
+.record {
+  .outerRing {
+    background: linear-gradient(135deg, $primary, color.adjust($primary, $lightness: 10%));
+  }
+
+  &.active {
+    .outerRing {
+      background: linear-gradient(135deg, $warning, color.adjust($warning, $lightness: 10%));
+      // 회전 애니메이션 제거하여 타원형 문제 해결
+    }
+
+    .innerCircle {
+      background: $bg-glass-strong;
+    }
+  }
+}
+
+.play {
+  .outerRing {
+    background: linear-gradient(135deg, $primary, color.adjust($primary, $lightness: 10%));
+  }
+
+  &.active {
+    .outerRing {
+      background: linear-gradient(135deg, $success, color.adjust($success, $lightness: 10%));
+    }
+
+    .innerCircle {
+      background: $bg-glass-strong;
+    }
+  }
+}
+
+// Icons
+.stopIcon {
+  width: 40%;
+  height: 40%;
+  background: $warning;
+  border-radius: $radius-sm;
+}
+
+.pauseIcon {
+  width: 30%;
+  height: 30%;
+  background: $success;
+  border-radius: $radius-sm;
+}
+
+// Pulse animation
+.pulseRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-full;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s ease-out infinite;
+}
+
+.record.active .pulseRing {
+  border: $border-normal solid $warning;
+}
+
+.play.active .pulseRing {
+  border: $border-normal solid $success;
+}
+
+// Animations
+@keyframes pulse {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+  100% {
+    width: 150%;
+    height: 150%;
+    opacity: 0;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

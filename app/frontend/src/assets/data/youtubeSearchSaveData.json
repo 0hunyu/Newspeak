@@ -1,0 +1,1774 @@
+{
+  "SAMSUNG": {
+    "kind": "youtube#searchListResponse",
+    "etag": "Z_X2CuGEChCMFHuRkFODNegeXoc",
+    "nextPageToken": "CAoQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000000,
+      "resultsPerPage": 10
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "VeTPc9xfeG5qF98IJMv5az30ZNk",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "qzp2ngQ-76A"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-04T09:55:16Z",
+          "channelId": "UCWwgaK7x0_FR1goeSRazfsQ",
+          "title": "Official Replay | Galaxy Event September 2025 | Samsung",
+          "description": "Introducing the all-new Galaxy S25 FE and Tab S11 Series—a true AI companion, made accessible to more people and more ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/qzp2ngQ-76A/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/qzp2ngQ-76A/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/qzp2ngQ-76A/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Samsung",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-04T09:55:16Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "RlMAXyuo3MeYD16K_ICCukg2JIg",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "Tb0nFak5j-c"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-22T11:00:56Z",
+          "channelId": "UCWwgaK7x0_FR1goeSRazfsQ",
+          "title": "Tour Guide | Galaxy S25 Ultra | Samsung",
+          "description": "When there's so much to see in Korea, but so little time… ⏳ Get more from every experience with Galaxy S25 Ultra—your true AI ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/Tb0nFak5j-c/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/Tb0nFak5j-c/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/Tb0nFak5j-c/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Samsung",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-22T11:00:56Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "WtRwhvpKhj8xemCuYI79I5WkC-g",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "0cMS8qECR0A"
+        },
+        "snippet": {
+          "publishedAt": "2025-07-09T17:21:09Z",
+          "channelId": "UCWwgaK7x0_FR1goeSRazfsQ",
+          "title": "Official Replay | Galaxy Unpacked July 2025 | Samsung",
+          "description": "Introducing the all-new Galaxy Z Fold7 and Z Flip7: Ultra performance in a sleek, lightweight design. Take the bar phone ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/0cMS8qECR0A/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/0cMS8qECR0A/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/0cMS8qECR0A/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Samsung",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-07-09T17:21:09Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "eNRi2_KcdkiwtLtcMGtJfiSRDkA",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "MJNRZKpvYD0"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-21T12:15:06Z",
+          "channelId": "UCOGJ1pFCYj65_kDgAlHRH8w",
+          "title": "The Only Samsung Tablet I’d Actually Buy...",
+          "description": "I've tried a lot of Samsung tablets, but the 11-inch model is the one I actually keep using. With the Plus gone this year, it feels like ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/MJNRZKpvYD0/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/MJNRZKpvYD0/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/MJNRZKpvYD0/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Thao Huynh",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-21T12:15:06Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "s-QuVUwmmt3MUsT3igCd2S8Su8U",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "nFqEOB8M0eY"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-04T09:57:23Z",
+          "channelId": "UCWwgaK7x0_FR1goeSRazfsQ",
+          "title": "Introducing Galaxy S25 FEㅣSamsung",
+          "description": "This is the official Galaxy S25 FE introduction film. With Galaxy S25 FE and Galaxy AI, capture, create, and edit with a camera that ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/nFqEOB8M0eY/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/nFqEOB8M0eY/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/nFqEOB8M0eY/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Samsung",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-04T09:57:23Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "w7be_WehGzUzy8_T1fq9tFN_T3o",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "JEQaDne_E94"
+        },
+        "snippet": {
+          "publishedAt": "2025-07-09T15:22:52Z",
+          "channelId": "UCWwgaK7x0_FR1goeSRazfsQ",
+          "title": "Introducing Galaxy Z Flip7 | Samsung",
+          "description": "Introducing the all-new Galaxy Z Flip7. From pro-level 50MP selfies to personalized briefings—experience pocket-perfect Al in the ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/JEQaDne_E94/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/JEQaDne_E94/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/JEQaDne_E94/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Samsung",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-07-09T15:22:52Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "9XJ9tf4S5JcVOG9uqmY7zKAN-pY",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "bMou1qUMHC4"
+        },
+        "snippet": {
+          "publishedAt": "2025-07-09T14:00:38Z",
+          "channelId": "UCBJycsmduvYEL83R_U4JriQ",
+          "title": "Samsung Z Fold/Flip 7 Impressions: Major Upgrades!",
+          "description": "Tick. Tock. Finally, some meaningful updates to the Samsung folding phones. Save Up To 49% Off at https://ridge.com/MKBHD or ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/bMou1qUMHC4/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/bMou1qUMHC4/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/bMou1qUMHC4/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Marques Brownlee",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-07-09T14:00:38Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "kwtiC0fwVXQpjs9AJS_eDG66No0",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "7LBvJiWJznk"
+        },
+        "snippet": {
+          "publishedAt": "2025-07-26T12:33:39Z",
+          "channelId": "UCWwgaK7x0_FR1goeSRazfsQ",
+          "title": "A Guided Demo of Galaxy Z Fold7 | Samsung",
+          "description": "As thin as a regular phone when folded, the ultra sleek, ultra powerful Galaxy Z Fold7 packs one of the most advanced Galaxy ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/7LBvJiWJznk/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/7LBvJiWJznk/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/7LBvJiWJznk/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Samsung",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-07-26T12:33:39Z"
+        }
+      }
+    ]
+  },
+  "BBC_NEWS": {
+    "kind": "youtube#searchListResponse",
+    "etag": "WvfzN0s9ov1V4XDdg-6xuCpfWSM",
+    "nextPageToken": "CAoQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000000,
+      "resultsPerPage": 10
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "jbP4i5b82OLLRIPO_0QP79r96Yg",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "6ZsE1ku9Dyo"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-24T10:25:27Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Super Typhoon Ragasa makes landfall in China | BBC News",
+          "description": "Super Typhoon Ragasa made landfall in China, forcing some two million people to evacuate in preparation. At least 15 people ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/6ZsE1ku9Dyo/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/6ZsE1ku9Dyo/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/6ZsE1ku9Dyo/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-24T10:25:27Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "LgDwcNADzmp7Yg-ufY5teaozl5w",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "KcOjlSP6z_8"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-24T20:30:06Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Has President Trump changed his mind about Russia and Ukraine? | BBC News",
+          "description": "Russia has reacted to comments from Donald Trump claiming that Russia is a “paper tiger”, whose weak economy leaves them ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/KcOjlSP6z_8/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/KcOjlSP6z_8/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/KcOjlSP6z_8/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-24T20:30:06Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "7yW9fke2pOOGDSMt3jPCeTq364M",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "bhExSMZt1zs"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-24T11:23:59Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Huntington&#39;s disease successfully treated for first time | BBC News",
+          "description": "Huntington's disease has been successfully treated for the first time, say doctors. The disease runs through families, relentlessly ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/bhExSMZt1zs/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/bhExSMZt1zs/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/bhExSMZt1zs/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-24T11:23:59Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "44XH_VBVTEDiXwraXI82lW35jNQ",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "kNcX6oE2DiU"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-24T16:15:09Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Italy condemns &#39;drone attack&#39; on Gaza aid flotilla | BBC News",
+          "description": "Italy's defence minister has condemned what he said was an overnight drone attack by unidentified perpetrators on a flotilla trying ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/kNcX6oE2DiU/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/kNcX6oE2DiU/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/kNcX6oE2DiU/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-24T16:15:09Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "fkODiJvUoRDfozrJf6b8UPd4RvI",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "oKVTyeqQBwk"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-18T09:57:20Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Jimmy Kimmel taken off air over Charlie Kirk comments | BBC News",
+          "description": "ABC has pulled late-night host Jimmy Kimmel off air indefinitely over comments he made about the shooting of right-wing ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/oKVTyeqQBwk/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/oKVTyeqQBwk/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/oKVTyeqQBwk/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-18T09:57:20Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "ieYZiA8smy7-wF2BIQH-ntLm0IE",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "QQJI_YwBOPw"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-22T15:31:30Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Duchess of York dropped from charity over Epstein email | BBC News",
+          "description": "The Duchess of York has been removed as patron of a children's charity, in the wake of an email emerging in which she called ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/QQJI_YwBOPw/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/QQJI_YwBOPw/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/QQJI_YwBOPw/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-22T15:31:30Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "UNIPXYIwj7iruklTU0IKrwf5eP8",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "lDX85ZKogko"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-24T14:04:38Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Multiple injuries and fatalities reported after shooting at Dallas ICE facility | BBC News",
+          "description": "There are \"multiple injuries and fatalities\" after a shooting at an immigration facility in Texas, Department of Homeland Security ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/lDX85ZKogko/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/lDX85ZKogko/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/lDX85ZKogko/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-24T14:04:38Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "Rlio3lZnlhiuMxiAUCYs-ePpEcg",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "t4O02FLwt8Q"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-19T16:46:08Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "Nato intercepts Russian warplanes violating Estonian airspace | BBC News",
+          "description": "Three Russian warplanes that violated Estonian airspace have been intercepted by Nato, the military alliance has said. Estonia's ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/t4O02FLwt8Q/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/t4O02FLwt8Q/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/t4O02FLwt8Q/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-19T16:46:08Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "cg7gvaMQyw8OwS0BwHOI1JtaXxs",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "Hs9r7kA1Ung"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-22T21:45:00Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "France formally recognises Palestinian state | BBC News",
+          "description": "French President Emmanuel Macron has confirmed his government will formally recognise a Palestinian state, joining a wave of ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/Hs9r7kA1Ung/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/Hs9r7kA1Ung/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/Hs9r7kA1Ung/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-22T21:45:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "aA-eQEX92Hc0-Z-hO2yNI7g30to",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "5B7684WXSVo"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-23T19:30:00Z",
+          "channelId": "UC16niRr50-MSBwiO3YDb3RA",
+          "title": "The US and China: Are we heading for space wars? | BBC News",
+          "description": "The US has just sent a new missile system into the Indo-Pacific, located at its marine corps base in Japan. It comes as China is ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/5B7684WXSVo/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/5B7684WXSVo/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/5B7684WXSVo/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "BBC News",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-23T19:30:00Z"
+        }
+      }
+    ]
+  },
+  "The_Simpsons": {
+    "kind": "youtube#searchListResponse",
+    "etag": "BzQNYK1PCPXW0gsw_5HizwGXsL4",
+    "nextPageToken": "CAoQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000000,
+      "resultsPerPage": 10
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "LhGdSlAxeFlfazsGtYfbAMO1g78",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "Dlj6kMg3dWc"
+        },
+        "snippet": {
+          "publishedAt": "2024-06-10T17:33:38Z",
+          "channelId": "UCVjJPhoC6elXvcx8C0-PEuQ",
+          "title": "The Simpsons 2025 Season 34 Ep 17 Full Episode  + NoCuts",
+          "description": "Original by the owners of The Simpsons.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/Dlj6kMg3dWc/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/Dlj6kMg3dWc/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/Dlj6kMg3dWc/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Homer",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-06-10T17:33:38Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "rXPfzBbGsqSgtgsJZh8UKOEdU2k",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "slj1ELQJW08"
+        },
+        "snippet": {
+          "publishedAt": "2024-09-21T19:23:18Z",
+          "channelId": "UCZIdQA07-SaWIHgejHhUb5Q",
+          "title": "Bart became a shooter #simpsons",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/slj1ELQJW08/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/slj1ELQJW08/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/slj1ELQJW08/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Simpsons Factory",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-09-21T19:23:18Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "VJupLI1PKbLMo_0IMZnemSUeIcc",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "5fGc9VEEL30"
+        },
+        "snippet": {
+          "publishedAt": "2020-11-26T14:45:10Z",
+          "channelId": "UC3XfF25Dbjp1cLkoAfjw2Yw",
+          "title": "The Simpsons - Martin Prince basketball superstar",
+          "description": "The Simpsons - Martin Prince basketball superstar.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/5fGc9VEEL30/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/5fGc9VEEL30/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/5fGc9VEEL30/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Lisa KTQ",
+          "liveBroadcastContent": "none",
+          "publishTime": "2020-11-26T14:45:10Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "N6sjkGPURYPG7yyFPMOnHjKPEB0",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "0MB3BX2C8Xw"
+        },
+        "snippet": {
+          "publishedAt": "2025-02-28T16:38:41Z",
+          "channelId": "UC8YfTUrgjpGNgVs91AS-nZQ",
+          "title": "The Five Simpsons Predictions for 2025",
+          "description": "Did The Simpsons predict the future again? Their history of shocking predictions is unmatched, and now they may have foreseen ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/0MB3BX2C8Xw/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/0MB3BX2C8Xw/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/0MB3BX2C8Xw/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Top Stuff",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-02-28T16:38:41Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "AYR306fqAaqoz01qCw0fIQyAZk8",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "VPWNFiXxRDA"
+        },
+        "snippet": {
+          "publishedAt": "2024-02-26T15:22:14Z",
+          "channelId": "UCT6BINqRCe2xa09oqY_qmFw",
+          "title": "Bart breaks up with his new Italian friend #thesimpsons #shorts",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/VPWNFiXxRDA/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/VPWNFiXxRDA/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/VPWNFiXxRDA/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Animation Domination Plus",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-02-26T15:22:14Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "wj0RmwbH5Yf2s6wU4a7Rd0mL5Tk",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "3-utv7g45uQ"
+        },
+        "snippet": {
+          "publishedAt": "2025-01-03T16:55:00Z",
+          "channelId": "UC7dCN-w3JL2kQMDc7hTptsQ",
+          "title": "Bart Revealed as a Genius 😂🤣 #simpsons #shorts",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/3-utv7g45uQ/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/3-utv7g45uQ/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/3-utv7g45uQ/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Simpsons Bite",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-01-03T16:55:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "5HvpbjCUQUJqOoQyRdQViBwPIYI",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "721KdGid8LU"
+        },
+        "snippet": {
+          "publishedAt": "2024-09-22T18:17:44Z",
+          "channelId": "UCrpBhFICke-P9VgNuHejt2w",
+          "title": "How Homer loses weight 😅 #shorts #simpsons",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/721KdGid8LU/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/721KdGid8LU/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/721KdGid8LU/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "SimpsonsGodfather",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-09-22T18:17:44Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "LDUhqIEKQ2YSGUjpsZERMN6NeU0",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "nZXd0TMEJfo"
+        },
+        "snippet": {
+          "publishedAt": "2020-10-28T09:01:35Z",
+          "channelId": "UCbcPSjtkhCM81dJyn88pBbA",
+          "title": "Family Guy - The Griffins Meet the Simpsons",
+          "description": "Family Guy - The Simpsons Guy S13E01 DISCLAIMER: I do not own rights to any of the source materials I used in this work, ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/nZXd0TMEJfo/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/nZXd0TMEJfo/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/nZXd0TMEJfo/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Janaale",
+          "liveBroadcastContent": "none",
+          "publishTime": "2020-10-28T09:01:35Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "L9Sg9J-dVDA83PwVOz5KpeRo-ak",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "eic0_f6Mp8k"
+        },
+        "snippet": {
+          "publishedAt": "2024-06-14T17:47:22Z",
+          "channelId": "UCwppHz5Jq9pGK2OfCcKX2kg",
+          "title": "Bart See’s Shauna’s…😂👙 #shorts #simpsons #thesimpsons",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/eic0_f6Mp8k/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/eic0_f6Mp8k/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/eic0_f6Mp8k/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "JSFilmz",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-06-14T17:47:22Z"
+        }
+      }
+    ]
+  },
+  "We_Bare_Bears": {
+    "kind": "youtube#searchListResponse",
+    "etag": "XbRomZD218JcKVbsU2ldQMft-zc",
+    "nextPageToken": "CAoQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000000,
+      "resultsPerPage": 10
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "d6oKX8FXuvS5aI47nqk-aZtOZ6I",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "eqnuoIuJQXI"
+        },
+        "snippet": {
+          "publishedAt": "2024-06-12T19:00:30Z",
+          "channelId": "UCphtEImj6-rPM1OlZYCij8Q",
+          "title": "We Bare Bears All Season 2 Episodes | Cartoon Network | Cartoons for Kids",
+          "description": "A doctor tells the Bears to go on a cleanse to improve their health. But when Grizz realizes he can only eat what grizzly bears eat, ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/eqnuoIuJQXI/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/eqnuoIuJQXI/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/eqnuoIuJQXI/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "We Love Bears",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-06-12T19:00:30Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "v-PPCNFISXX73Go-nFPYHhdgwyU",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "PKYTAuAaoqU"
+        },
+        "snippet": {
+          "publishedAt": "2022-10-21T12:59:56Z",
+          "channelId": "UCMsgXPD3wzzt8RxHJmXH7hQ",
+          "title": "FULL EPISODE: Burrito | We Bare Bears | Cartoon Network",
+          "description": "Grizz refuses to eat his massive burrito and decides to take his new companion all over town! About Cartoon Network: Welcome to ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/PKYTAuAaoqU/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/PKYTAuAaoqU/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/PKYTAuAaoqU/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Cartoon Network",
+          "liveBroadcastContent": "none",
+          "publishTime": "2022-10-21T12:59:56Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "pRGu0lgGHMRNWVuDb51elFm3SGs",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "zk85Zdx4siQ"
+        },
+        "snippet": {
+          "publishedAt": "2016-07-16T14:00:30Z",
+          "channelId": "UCMsgXPD3wzzt8RxHJmXH7hQ",
+          "title": "Minisode - Log Ride | We Bare Bears | Cartoon Network",
+          "description": "The bears ride the log drop over and over again to achieve the most awesome park picture that everyone will love. Too bad park ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/zk85Zdx4siQ/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/zk85Zdx4siQ/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/zk85Zdx4siQ/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Cartoon Network",
+          "liveBroadcastContent": "none",
+          "publishTime": "2016-07-16T14:00:30Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "bKMemFbSr4G1-FpGbuMVuuWdhVs",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "d-Hn7H1dtV0"
+        },
+        "snippet": {
+          "publishedAt": "2024-07-21T12:00:38Z",
+          "channelId": "UCphtEImj6-rPM1OlZYCij8Q",
+          "title": "Cute Baby Bears | Huge We Bare Bears Compilation | Cartoon Network | Cartoons for Kids",
+          "description": "A baby Bear episode, \"Pet Shop\" tells the tale of where the Baby Bears once lived. Subscribe for more We Bare Bears Videos ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/d-Hn7H1dtV0/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/d-Hn7H1dtV0/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/d-Hn7H1dtV0/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "We Love Bears",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-07-21T12:00:38Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "XkEi1JzGnKUxNahZ1nlH0FR4qWs",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "9HfbSxkji_w"
+        },
+        "snippet": {
+          "publishedAt": "2017-04-17T22:00:00Z",
+          "channelId": "UCMsgXPD3wzzt8RxHJmXH7hQ",
+          "title": "Grocery Shopping | We Bare Bears | Cartoon Network",
+          "description": "The Bears have a few issues while shopping for groceries in this clip from the episode, \"Planet Bears.\" CN GAMES: ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/9HfbSxkji_w/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/9HfbSxkji_w/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/9HfbSxkji_w/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Cartoon Network",
+          "liveBroadcastContent": "none",
+          "publishTime": "2017-04-17T22:00:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "-foIWhVqfAec6RCwDzeEgq8p3Fk",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "8zal_4V70_E"
+        },
+        "snippet": {
+          "publishedAt": "2024-06-30T12:00:14Z",
+          "channelId": "UCphtEImj6-rPM1OlZYCij8Q",
+          "title": "Ice Bear&#39;s New Job | We Bare Bears Complete Season 2 | Cartoon Network | Cartoons for Kids",
+          "description": "Feeling unappreciated, Ice Bear leaves his brothers to be the chef of a restaurant. Desperate to fill the void, Grizz and Panda look ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/8zal_4V70_E/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/8zal_4V70_E/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/8zal_4V70_E/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "We Love Bears",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-06-30T12:00:14Z"
+        }
+      }
+    ]
+  },
+  "SNOOPY": {
+    "kind": "youtube#searchListResponse",
+    "etag": "cxQnaSiqOA_tlv8dC5MwtEIundc",
+    "nextPageToken": "CAoQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000000,
+      "resultsPerPage": 10
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "oXlCg9yIhrotGpSfVQSLIs4lGoo",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "7Az8BQYzUDo"
+        },
+        "snippet": {
+          "publishedAt": "2024-05-31T14:00:08Z",
+          "channelId": "UCXx_j6wUS3Vos8EX3XrgbUg",
+          "title": "How to Be a Beagle Scout | The Snoopy Show | Peanuts | Now Streaming on Apple TV+",
+          "description": "Snoopy leads his Beagle Scout troop into the wilderness for an excursion free from the intrusions of technology, but the modern ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/7Az8BQYzUDo/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/7Az8BQYzUDo/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/7Az8BQYzUDo/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Snoopy",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-05-31T14:00:08Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "bIfdvzj7lBXjj-rYckCoNpHfsu0",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "Iy5aONjG4OM"
+        },
+        "snippet": {
+          "publishedAt": "2024-03-10T00:08:35Z",
+          "channelId": "UCN0uEvsgu6Zomgjl75R5aVg",
+          "title": "Peanuts - Snoopy and The Giant (1985)",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/Iy5aONjG4OM/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/Iy5aONjG4OM/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/Iy5aONjG4OM/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Pepper Inc.",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-03-10T00:08:35Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "lJS5pRpM_d9EetEx3xPcI4SiqeI",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "AYA23cYTOB0"
+        },
+        "snippet": {
+          "publishedAt": "2018-10-27T11:00:00Z",
+          "channelId": "UCXx_j6wUS3Vos8EX3XrgbUg",
+          "title": "Snoopy | Nights Watch - Snoopy is Scared of The Dark | BRAND NEW Peanuts Animation | Videos for Kids",
+          "description": "After watching a creepy movie, Snoopy develops a fear of the dark and Charlie Brown seeks Lucy's expertise...▻ Subscribe for ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/AYA23cYTOB0/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/AYA23cYTOB0/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/AYA23cYTOB0/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Snoopy",
+          "liveBroadcastContent": "none",
+          "publishTime": "2018-10-27T11:00:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "iIAz_LYCX_cwb8KF_Dh1gZe91_A",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "BcxKk71AC2w"
+        },
+        "snippet": {
+          "publishedAt": "2021-07-16T14:59:54Z",
+          "channelId": "UC1Myj674wRVXB9I4c6Hm5zA",
+          "title": "The Snoopy Show — Surf’s Up Snoopy | Apple TV+",
+          "description": "Join Snoopy and the squad at the beach for an afternoon of surfing and adventure! Watch The Snoopy Show on the Apple TV ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/BcxKk71AC2w/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/BcxKk71AC2w/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/BcxKk71AC2w/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Apple TV",
+          "liveBroadcastContent": "none",
+          "publishTime": "2021-07-16T14:59:54Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "G9Hs7Ijc2SoksJVGK3Pmcq13HNI",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "SZuA3YiH7s0"
+        },
+        "snippet": {
+          "publishedAt": "2021-10-09T14:59:54Z",
+          "channelId": "UC1Myj674wRVXB9I4c6Hm5zA",
+          "title": "The Snoopy Show — The Perfect Pumpkin | Apple TV+",
+          "description": "Trick or Treat! Snoopy and Woodstock hit the pumpkin patch to find the perfect pumpkin for their Halloween celebrations.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/SZuA3YiH7s0/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/SZuA3YiH7s0/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/SZuA3YiH7s0/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Apple TV",
+          "liveBroadcastContent": "none",
+          "publishTime": "2021-10-09T14:59:54Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "xeelDesXeV3FyOU_-OgrraBqVI8",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "P0nOvKvxFTQ"
+        },
+        "snippet": {
+          "publishedAt": "2024-08-25T14:00:19Z",
+          "channelId": "UCXx_j6wUS3Vos8EX3XrgbUg",
+          "title": "Operation Pizza | Clip | Camp Snoopy",
+          "description": "It's build-your-own pizza night at camp and Snoopy wants to participate. When Lucy blocks him, he stages a heist to make a pizza ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/P0nOvKvxFTQ/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/P0nOvKvxFTQ/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/P0nOvKvxFTQ/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Snoopy",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-08-25T14:00:19Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "uUiUaZTYs7D2LQK-_Nmcl8kvkBY",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "1OrLzTYvYd8"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-21T17:00:04Z",
+          "channelId": "UCJCKhKEp0-WdXvW0AQPDroQ",
+          "title": "Snoopy &amp; Friends Doghouse from DeAgostini - Issue 48-51 | Part 12 | CollectPeanuts.com",
+          "description": "Is it winter already? The Snoopy & Friends Doghouse is cooling off by finishing the Christmas scene and starting on the ice ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/1OrLzTYvYd8/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/1OrLzTYvYd8/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/1OrLzTYvYd8/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "CollectPeanuts.com",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-21T17:00:04Z"
+        }
+      }
+    ]
+  },
+  "TED": {
+    "kind": "youtube#searchListResponse",
+    "etag": "f3eIbvjBUESWhSJsfwkb2571H0A",
+    "nextPageToken": "CAoQAA",
+    "regionCode": "US",
+    "pageInfo": {
+      "totalResults": 1000000,
+      "resultsPerPage": 10
+    },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "xHEYJ8hp5mpTfyaNUHyzHMr6t1E",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "vnAS8rmXm84"
+        },
+        "snippet": {
+          "publishedAt": "2025-08-31T23:47:19Z",
+          "channelId": "UCXKBP7NetyQ8jw_syGgIlOg",
+          "title": "Ranking Ted Moments 😭",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/vnAS8rmXm84/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/vnAS8rmXm84/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/vnAS8rmXm84/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "NashiRanks",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-08-31T23:47:19Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "8_1a3w-ZaKNEcdfILDh2kBid9S8",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "-moW9jvvMr4"
+        },
+        "snippet": {
+          "publishedAt": "2016-02-24T17:53:22Z",
+          "channelId": "UCAuUUnT6oDeKwE6v1NGQxug",
+          "title": "A Simple Way to Break a Bad Habit | Judson Brewer | TED",
+          "description": "Visit http://TED.com to get our entire library of TED Talks, transcripts, translations, personalized Talk recommendations and more.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/-moW9jvvMr4/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/-moW9jvvMr4/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/-moW9jvvMr4/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "TED",
+          "liveBroadcastContent": "none",
+          "publishTime": "2016-02-24T17:53:22Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "3FtoasOQlkx9dF6tFLaKMova0gQ",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "WQKHDrXIqi0"
+        },
+        "snippet": {
+          "publishedAt": "2025-06-11T16:30:13Z",
+          "channelId": "UCB4VaK5rjEZb5rfU-nptTvw",
+          "title": "40 Minutes Of Hilarious Moments From Seth MacFarlane&#39;s Ted Movies | Screen Bites",
+          "description": "From outrageous couch banter to inappropriate karaoke nights, we're spotlighting the funniest, wildest, and most unforgettable ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/WQKHDrXIqi0/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/WQKHDrXIqi0/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/WQKHDrXIqi0/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Screen Bites",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-06-11T16:30:13Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "RuyJqmbVIVAmUUNZzUJ0KujAE98",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "8jPQjjsBbIc"
+        },
+        "snippet": {
+          "publishedAt": "2015-11-23T16:58:55Z",
+          "channelId": "UCAuUUnT6oDeKwE6v1NGQxug",
+          "title": "How to stay calm when you know you&#39;ll be stressed | Daniel Levitin | TED",
+          "description": "Visit http://TED.com to get our entire library of TED Talks, transcripts, translations, personalized talk recommendations and more.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/8jPQjjsBbIc/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/8jPQjjsBbIc/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/8jPQjjsBbIc/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "TED",
+          "liveBroadcastContent": "none",
+          "publishTime": "2015-11-23T16:58:55Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "cUJNrtIUZKsqk8BxpnQXfz7jlLQ",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "ErWnHLsVvls"
+        },
+        "snippet": {
+          "publishedAt": "2024-12-27T10:50:22Z",
+          "channelId": "UCRX7UEyE8kp35mPrgC2sosA",
+          "title": "&quot;They got him&quot; scene in Ted",
+          "description": "",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/ErWnHLsVvls/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/ErWnHLsVvls/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/ErWnHLsVvls/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "JoBlo Movie Network",
+          "liveBroadcastContent": "none",
+          "publishTime": "2024-12-27T10:50:22Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "o1FIxigXiylWlZwkJkhBOVfWRv8",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "K_RSZC0s8a4"
+        },
+        "snippet": {
+          "publishedAt": "2025-03-29T11:00:24Z",
+          "channelId": "UCAuUUnT6oDeKwE6v1NGQxug",
+          "title": "The Science Behind Dramatically Better Conversations | Charles Duhigg | TED",
+          "description": "The key to deeply connecting with others is about more than just talking — it's about asking the right kinds of questions, says ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/K_RSZC0s8a4/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/K_RSZC0s8a4/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/K_RSZC0s8a4/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "TED",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-03-29T11:00:24Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "0AY3PRXeAvnsCSdRVR4eP4Pms6I",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "q6AOdZScB5E"
+        },
+        "snippet": {
+          "publishedAt": "2025-08-07T21:30:10Z",
+          "channelId": "UCPgMAS8woHJ_o_OZdTR7kcQ",
+          "title": "I D.A.R.E. you, Ted #Ted #SethMacFarlane #Shorts",
+          "description": "Watch ted Streaming on Peacock. Synopsis: In this comedic prequel event series to the Ted films, it's 1993, and Ted the bear's ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/q6AOdZScB5E/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/q6AOdZScB5E/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/q6AOdZScB5E/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "Peacock",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-08-07T21:30:10Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "h9Pm0A916hQGSsJI-GiqEw3d2Nw",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "H14bBuluwB8"
+        },
+        "snippet": {
+          "publishedAt": "2013-05-09T15:23:46Z",
+          "channelId": "UCAuUUnT6oDeKwE6v1NGQxug",
+          "title": "Grit: The Power of Passion and Perseverance | Angela Lee Duckworth | TED",
+          "description": "Visit http://TED.com to get our entire library of TED Talks, transcripts, translations, personalized talk recommendations and more.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/H14bBuluwB8/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/H14bBuluwB8/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/H14bBuluwB8/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "TED",
+          "liveBroadcastContent": "none",
+          "publishTime": "2013-05-09T15:23:46Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "_2b7j4lrQrkIxHfud46iK_CyZcE",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "8ADDx5n20lg"
+        },
+        "snippet": {
+          "publishedAt": "2025-09-24T20:16:03Z",
+          "channelId": "UCxMXl9L79X1Mq_4iwCOyPFg",
+          "title": "Update on Dallas ICE facility shooting from Dallas Mayor, Sen. Ted Cruz, DPD Chief, and FBI Dallas",
+          "description": "Dallas Mayor Eric Johnson, Texas Sen. Ted Cruz, Dallas Police Chief Daniel Comeaux and special agent in charge of the Dallas ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/8ADDx5n20lg/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/8ADDx5n20lg/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/8ADDx5n20lg/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "CBS TEXAS",
+          "liveBroadcastContent": "none",
+          "publishTime": "2025-09-24T20:16:03Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "0iFMqdAkBYPSdERPwi--OptVpEk",
+        "id": {
+          "kind": "youtube#video",
+          "videoId": "8KkKuTCFvzI"
+        },
+        "snippet": {
+          "publishedAt": "2016-01-25T16:41:53Z",
+          "channelId": "UCAuUUnT6oDeKwE6v1NGQxug",
+          "title": "What Makes a Good Life? Lessons from the Longest Study on Happiness | Robert Waldinger | TED",
+          "description": "What keeps us happy and healthy as we go through life? If you think it's fame and money, you're not alone – but, according to ...",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/8KkKuTCFvzI/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/8KkKuTCFvzI/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/8KkKuTCFvzI/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "TED",
+          "liveBroadcastContent": "none",
+          "publishTime": "2016-01-25T16:41:53Z"
+        }
+      }
+    ]
+  }
+}

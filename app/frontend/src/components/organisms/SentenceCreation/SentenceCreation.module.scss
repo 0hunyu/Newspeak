@@ -1,0 +1,69 @@
+@use 'sass:color';
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0;
+  overflow: auto;
+  box-sizing: border-box;
+
+  @include mobile {
+    padding: 0;
+    align-items: stretch;
+  }
+}
+
+.sentenceCard {
+  width: 100%;
+  height: 100%;
+  max-width: $layout-lg;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @include tablet {
+    max-width: 42rem;
+    padding: 1rem;
+  }
+
+  @include mobile {
+    max-width: 100%;
+    padding: $spacing-sm;
+    height: auto;
+    min-height: 100%;
+  }
+}
+
+.recordingSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-lg;
+}
+
+.wordsSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.endButtonSection {
+  display: flex;
+  justify-content: center;
+  padding-top: $spacing-md;
+}
+
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: $spacing-xl;
+}

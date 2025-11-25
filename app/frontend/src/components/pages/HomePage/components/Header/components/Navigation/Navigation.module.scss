@@ -1,0 +1,46 @@
+.navigation {
+  display: flex;
+  gap: $spacing-2xl;
+  overflow: hidden;
+  justify-content: center;
+  flex-wrap: nowrap;
+
+  @media (max-width: 1200px) {
+    gap: $spacing-lg;
+  }
+
+  @media (max-width: 1000px) {
+    gap: $spacing-md;
+  }
+
+  @media (max-width: 900px) {
+    gap: $spacing-sm;
+  }
+
+  button {
+    font-size: $text-base;
+    font-weight: $font-medium;
+    color: $gray-700;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 250ms ease-in-out;
+    white-space: nowrap; // 텍스트가 줄바꿈되지 않도록
+    flex-shrink: 0; // 버튼이 줄어들지 않도록
+
+    // 작은 화면에서 폰트 크기 줄이기
+    @media (max-width: 1000px) {
+      font-size: $text-sm;
+    }
+
+    &:hover {
+      color: $primary;
+    }
+
+    &.active {
+      color: $primary;
+      font-weight: $font-bold;
+    }
+  }
+}

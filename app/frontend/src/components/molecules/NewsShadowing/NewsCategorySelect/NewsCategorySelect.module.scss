@@ -1,0 +1,40 @@
+.news_category_select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__loading {
+
+  }
+
+  &__error {
+
+  }
+
+  &__header {
+    h2 {
+      line-height: 3em;
+      font-size: $text-3xl;
+    }
+  }
+  
+  &__list {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid black;
+    
+    &__item {
+      cursor: pointer;
+      h3 {
+        font-size: $text-lg;
+      }
+
+      &.active{
+        color: $primary;
+      }
+    }
+  }
+  
+}

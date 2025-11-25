@@ -1,0 +1,57 @@
+.problemSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4xl $spacing-2xl;
+  position: relative;
+  background: $white;
+
+  @include mobile {
+    padding: $spacing-2xl $spacing-lg;
+  }
+}
+
+.problemContainer {
+  width: 100%;
+  max-width: $container-lg;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-3xl;
+}
+
+.problemContent {
+  position: relative;
+  z-index: 2;
+}
+
+.floatingTransformWords {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.transformWord {
+  position: absolute;
+  font-size: $text-2xl;
+  font-weight: $font-bold;
+  color: $primary;
+
+  span {
+    display: inline-block;
+    transition: opacity 0.5s ease;
+  }
+
+  @include mobile {
+    font-size: $text-xl;
+  }
+}

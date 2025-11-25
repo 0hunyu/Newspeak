@@ -1,0 +1,19 @@
+@use '../abstracts/variables' as *;
+
+.glass {
+  background: $bg-glass-light;
+  backdrop-filter: blur($blur-sm);
+  -webkit-backdrop-filter: blur($blur-sm);
+  border: $border-thin solid rgba(255, 255, 255, 0.3);
+  box-shadow: $shadow-sm;
+  border-radius: $radius-lg;
+}
+
+.glass-dark {
+  background: $bg-primary-light;
+  backdrop-filter: blur($blur-md);
+  -webkit-backdrop-filter: blur($blur-md);
+  border: $border-thin solid rgba(255, 255, 255, 0.2);
+  box-shadow: $shadow-hover;
+  border-radius: $radius-lg;
+}

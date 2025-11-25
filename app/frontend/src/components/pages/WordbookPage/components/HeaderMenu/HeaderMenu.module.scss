@@ -1,0 +1,66 @@
+.headerMenu {
+  position: relative;
+  display: flex;
+  background: white;
+  border-radius: $spacing-lg;
+  padding: $spacing-xs;
+  box-shadow: $shadow-sm;
+  border: $border-thin solid rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.activeBackground {
+  position: absolute;
+  top: $spacing-xs;
+  left: $spacing-xs;
+  width: calc((100% - #{$spacing-xs} * 2) / 3); // 패딩 제외하고 3등분
+  height: calc(100% - #{$spacing-xs} * 2);
+  background: $primary;
+  border-radius: $spacing-md;
+  box-shadow: $shadow-sm;
+  z-index: 1;
+}
+
+.menuButton {
+  position: relative;
+  flex: 1;
+  padding: $spacing-sm $spacing-md;
+  border: none;
+  border-radius: $spacing-md;
+  background: transparent;
+  color: $gray-600;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  z-index: 2;
+
+  &:hover:not(.active) {
+    color: $primary;
+  }
+
+  &.active {
+    color: $white;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba($primary, 0.3);
+  }
+}
+
+@include mobile {
+  .headerMenu {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .menuButton {
+    padding: $spacing-sm;
+    font-size: $text-xs;
+  }
+}

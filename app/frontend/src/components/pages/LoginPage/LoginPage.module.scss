@@ -1,0 +1,31 @@
+.container {
+  min-height: 100vh;
+  background-color: $bg-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+}
+
+.loginBox {
+  background-color: $white;
+  border-radius: $radius-lg;
+  padding: $spacing-3xl;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: $container-md;
+  width: 100%;
+
+  @include mobile {
+    padding: $spacing-2xl;
+    max-width: $container-sm;
+  }
+}
+
+.subtitle {
+  margin: $spacing-lg 0 $spacing-3xl 0;
+
+  @include mobile {
+    margin: $spacing-md 0 $spacing-2xl 0;
+  }
+}

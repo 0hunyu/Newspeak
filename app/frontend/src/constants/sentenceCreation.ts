@@ -1,0 +1,17 @@
+export const SENTENCE_CREATION_CONFIG = {
+  WORD_GRID_SIZE: 6,
+  MAX_REPLACE_COUNT: 1,
+  ANIMATION: {
+    FLIP_DURATION: 300,
+    FLIP_DELAY: 300,
+  },
+  AUDIO: {
+    VISUALIZER_BAR_COUNT: 120,
+    VISUALIZER_COLOR: '#6366f1',
+  },
+  TIMER: {
+    UPDATE_INTERVAL: 1000,
+  },
+} as const;
+
+export type SentenceCreationConfig = typeof SENTENCE_CREATION_CONFIG;

@@ -1,0 +1,26 @@
+.learningContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-md;
+  overflow: hidden;
+  gap: $spacing-lg;
+
+  @include mobile {
+    padding: $spacing-sm;
+    gap: $spacing-md;
+  }
+}
+
+.progressSection {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.contentSection {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>플레이 API 테스트 - NewSpeaking</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #666;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #555;
+        }
+        
+        .api-section {
+            margin-bottom: 3rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .api-header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .api-content {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .method-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .post { background: #28a745; }
+        .get { background: #007bff; }
+        .delete { background: #dc3545; }
+        .patch { background: #fd7e14; }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .result-box.success {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        
+        .result-box.error {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        
+        .example-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .example-code {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="nav-link">← 메인 페이지로 돌아가기</a>
+            <h1>🎮 플레이 API 테스트</h1>
+            <p>PlayController의 모든 API를 테스트할 수 있습니다</p>
+        </div>
+
+        <!-- 1. 키워드 조회 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/play/keyword - 카테고리별 키워드 조회
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시</h4>
+                    <div class="example-code">GET /api/v1/play/keyword?newsCategory=sports</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시 (Mock 데이터)</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "키워드 조회에 성공하였습니다.",
+  "data": {
+    "keywords": [
+      "Soccer", "Baseball", "Basketball", "Swimming", "Cycling", 
+      "Volleyball", "Tennis", "Table Tennis", "Yoga", "Golf",
+      "Marathon", "Boxing", "Judo", "Rugby", "Wrestling", "Skiing",
+      "Pilates", "Skating", "Curling", "Fencing", "Archery", 
+      "CrossFit", "Bowling", "Surfing"
+    ]
+  }
+}</div>
+                </div>
+                
+                <form id="keywordForm">
+                    <div class="form-group">
+                        <label for="newsCategory">뉴스 카테고리</label>
+                        <input type="text" id="newsCategory" value="sports" placeholder="예: sports, politics, technology" required>
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('keywordResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="keywordResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 도메인 가져오기 함수
+        function getApiDomain() {
+            return localStorage.getItem('apiDomain') || 'http://localhost:8080';
+        }
+
+        // 공통 함수들
+        function clearResult(resultId) {
+            document.getElementById(resultId).textContent = '결과가 여기에 표시됩니다.';
+            document.getElementById(resultId).className = 'result-box';
+        }
+
+        function displayResult(resultId, data, isSuccess) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = JSON.stringify(data, null, 2);
+            resultElement.className = `result-box ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        function displayError(resultId, error) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = `Error: ${error.message || error}`;
+            resultElement.className = 'result-box error';
+        }
+
+        // 1. 키워드 조회 API 테스트
+        document.getElementById('keywordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const newsCategory = document.getElementById('newsCategory').value;
+            const url = `${getApiDomain()}/api/v1/play/keyword?newsCategory=${encodeURIComponent(newsCategory)}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: "include"
+                });
+                
+                const data = await response.json();
+                displayResult('keywordResult', data, response.ok);
+            } catch (error) {
+                displayError('keywordResult', error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  font-weight: $font-semibold;
+  transition: all 250ms ease-in-out;
+}
+
+.default {
+  background-color: $gray-200;
+  color: $gray-700;
+}
+
+.primary {
+  background-color: $primary-light;
+  color: $white;
+}
+
+.success {
+  background-color: $success;
+  color: $white;
+}
+
+.warning {
+  background-color: $warning;
+  color: $white;
+}
+
+.small {
+  padding: calc($spacing-xs / 2) $spacing-sm;
+  font-size: $text-xs;
+}
+
+.medium {
+  padding: $spacing-xs $spacing-md;
+  font-size: $text-sm;
+}
+
+.large {
+  padding: $spacing-sm $spacing-lg;
+  font-size: $text-base;
+}

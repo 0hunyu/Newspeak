@@ -1,0 +1,42 @@
+.subtitle-item {
+  flex: 1;
+  height: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &:hover {
+    background-color: #f8f9fa;
+    border-color: #7367F6;
+  }
+
+  &--active {
+    background-color: #f2f1ff;
+    color: #7367F6;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.15);
+  }
+
+  &__time {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-family: monospace;
+  }
+
+  &__text {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #333;
+
+    @include mobile{
+      font-size: 16px;
+    }
+  }
+}

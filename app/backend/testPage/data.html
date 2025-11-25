@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 API 테스트 - NewSpeaking</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #666;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #555;
+        }
+        
+        .api-section {
+            margin-bottom: 3rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .api-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .api-content {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .method-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .post { background: #28a745; }
+        .get { background: #007bff; }
+        .delete { background: #dc3545; }
+        .patch { background: #fd7e14; }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 200px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .success { border-color: #28a745; background-color: #d4edda; }
+        .error { border-color: #dc3545; background-color: #f8d7da; }
+        
+        .example-section {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .example-section h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+        
+        .example-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #495057;
+            white-space: pre-wrap;
+        }
+
+        .preset-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        
+        .preset-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-info {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .category-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: #1976d2;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="nav-link">← 메인 페이지로 돌아가기</a>
+            <h1>📊 데이터 API 테스트</h1>
+            <p>DataController의 Kafka Producer API를 테스트할 수 있습니다</p>
+        </div>
+
+        <!-- Kafka Producer API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge post">POST</span>
+                /api/v1/data/{category} - 뉴스 데이터 Kafka 전송
+            </div>
+            <div class="api-content">
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Request Body</h4>
+                    <div class="example-code">{
+  "title": "AI 기술의 급속한 발전으로 변화하는 산업 생태계",
+  "content": "최근 인공지능 기술의 발전이 가속화되면서 다양한 산업 분야에서 혁신적인 변화가 일어나고 있습니다. 특히 자연어 처리와 컴퓨터 비전 기술의 발전으로...",
+  "url": "https://example-news.com/articles/ai-industry-changes-2024",
+  "author": "김기자",
+  "publishedAt": "2024-01-15T10:30:00Z",
+  "category": "TECHNOLOGY"
+}</div>
+                </div>
+
+                <div class="category-info">
+                    <h4>🏷️ 사용 가능한 카테고리</h4>
+                    <p>URL의 {category} 부분에 다음 카테고리 중 하나를 입력하세요:</p>
+                    <div class="category-list">
+                        <span>• business</span>
+                        <span>• entertainment</span>
+                        <span>• politics</span>
+                        <span>• sport</span>
+                        <span>• technology</span>
+                        <span>• world</span>
+                    </div>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">
+                        💡 각 카테고리는 <code>news-{category}</code> 형태의 Kafka 토픽으로 전송됩니다. (예: news-technology, news-sports)
+                    </p>
+                </div>
+
+                <div class="example-section">
+                    <h4>✅ 성공 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "뉴스 데이터가 성공적으로 전송되었습니다.",
+  "data": "뉴스 데이터가 성공적으로 전송되었습니다.",
+  "timestamp": "2024-01-15T10:30:00"
+}</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">카테고리 (URL 파라미터)</label>
+                    <select id="category" onchange="updateTopicInfo()">
+                        <option value="">카테고리를 선택하세요</option>
+                        <option value="business">business (비즈니스)</option>
+                        <option value="entertainment">entertainment (연예)</option>
+                        <option value="politics">politics (정치)</option>
+                        <option value="sport">sport (스포츠)</option>
+                        <option value="technology">technology (기술)</option>
+                        <option value="world">world (세계)</option>
+                    </select>
+                    <small id="topicInfo" style="color: #666; font-style: italic;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="newsDataBody">뉴스 데이터 (Request Body JSON)</label>
+                    <div style="margin-bottom: 0.5rem;">
+                        <button type="button" class="preset-btn" onclick="setPresetData('technology')">기술 뉴스 예시</button>
+                        <button type="button" class="preset-btn" onclick="setPresetData('sport')">스포츠 뉴스 예시</button>
+                        <button type="button" class="preset-btn" onclick="setPresetData('politics')">정치 뉴스 예시</button>
+                        <button type="button" class="preset-btn" onclick="setPresetData('business')">비즈니스 뉴스 예시</button>
+                    </div>
+                    <textarea id="newsDataBody" placeholder="JSON 형태의 뉴스 데이터를 입력하세요...">{
+  "title": "",
+  "content": "",
+  "url": "",
+  "author": "",
+  "publishedAt": "",
+  "category": ""
+}</textarea>
+                </div>
+
+                <button type="button" class="test-btn" onclick="testSendNewsData()" id="sendBtn">
+                    📤 뉴스 데이터 전송
+                </button>
+                <button type="button" class="test-btn" onclick="clearResult()" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">
+                    🗑️ 결과 초기화
+                </button>
+
+                <div class="result-section">
+                    <h4>📋 실행 결과</h4>
+                    <div id="sendResult" class="result-box">
+여기에 API 응답 결과가 표시됩니다...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apiDomain = 'http://localhost:8080';
+
+        // 페이지 로드 시 저장된 도메인 불러오기
+        window.addEventListener('load', function() {
+            const savedDomain = localStorage.getItem('apiDomain');
+            if (savedDomain) {
+                apiDomain = savedDomain;
+            }
+        });
+
+        // 카테고리 변경 시 토픽 정보 업데이트
+        function updateTopicInfo() {
+            const category = document.getElementById('category').value;
+            const topicInfo = document.getElementById('topicInfo');
+            
+            if (category) {
+                topicInfo.textContent = `→ Kafka 토픽: news-${category}`;
+                topicInfo.style.color = '#28a745';
+            } else {
+                topicInfo.textContent = '';
+            }
+        }
+
+        // 예시 데이터 설정 함수
+        function setPresetData(type) {
+            const textarea = document.getElementById('newsDataBody');
+            const categorySelect = document.getElementById('category');
+            
+            let presetData = {};
+            const currentDate = new Date().toISOString();
+            
+            switch(type) {
+                case 'technology':
+                    categorySelect.value = 'technology';
+                    presetData = {
+                        title: "AI 기술의 급속한 발전으로 변화하는 산업 생태계",
+                        content: "최근 인공지능 기술의 발전이 가속화되면서 다양한 산업 분야에서 혁신적인 변화가 일어나고 있습니다. 특히 자연어 처리와 컴퓨터 비전 기술의 발전으로 기존에 불가능했던 자동화와 최적화가 현실화되고 있으며, 이는 제조업, 서비스업, 의료, 교육 등 전 산업에 걸쳐 새로운 비즈니스 모델과 서비스 혁신을 가져오고 있습니다.",
+                        url: "https://example-tech-news.com/articles/ai-industry-changes-2024",
+                        author: "김기술",
+                        publishedAt: currentDate,
+                        category: "TECHNOLOGY"
+                    };
+                    break;
+                case 'sport':
+                    categorySelect.value = 'sport';
+                    presetData = {
+                        title: "2024 파리 올림픽 한국 선수단 메달 획득 소식",
+                        content: "파리에서 열리고 있는 2024년 하계 올림픽에서 한국 선수단이 연일 좋은 성과를 거두고 있습니다. 양궁, 태권도, 수영 등 전통 강세 종목에서의 활약과 함께 새로운 종목에서도 메달 가능성을 보여주며 국민들의 응원을 받고 있습니다. 특히 젊은 선수들의 약진이 두드러져 앞으로의 경기가 더욱 기대됩니다.",
+                        url: "https://example-sports-news.com/olympics/korea-medals-2024",
+                        author: "박스포츠",
+                        publishedAt: currentDate,
+                        category: "SPORT"
+                    };
+                    break;
+                case 'politics':
+                    categorySelect.value = 'politics';
+                    presetData = {
+                        title: "국회 정기국감 주요 현안 논의 시작",
+                        content: "2024년 국정감사가 본격적으로 시작되면서 여야 간 주요 현안들에 대한 치열한 논의가 펼쳐지고 있습니다. 경제정책, 부동산 대책, 교육개혁 등 국민 관심사에 대한 정책 검증과 대안 제시가 이루어질 예정이며, 향후 정책 방향에 큰 영향을 미칠 것으로 예상됩니다.",
+                        url: "https://example-politics-news.com/assembly/audit-2024",
+                        author: "이정치",
+                        publishedAt: currentDate,
+                        category: "POLITICS"
+                    };
+                    break;
+                case 'business':
+                    categorySelect.value = 'business';
+                    presetData = {
+                        title: "스타트업 투자 시장 회복세, AI 기업 중심 펀딩 증가",
+                        content: "올해 들어 국내 스타트업 투자 시장이 서서히 회복세를 보이고 있습니다. 특히 AI 관련 기술을 보유한 스타트업들을 중심으로 대규모 펀딩이 이루어지고 있으며, 기존 유니콘 기업들의 후속 투자도 활발해지고 있습니다. 투자업계는 향후 ESG와 AI가 결합된 혁신 기업들이 주목받을 것으로 전망하고 있습니다.",
+                        url: "https://example-business-news.com/startup/investment-recovery-2024",
+                        author: "박비즈니스",
+                        publishedAt: currentDate,
+                        category: "BUSINESS"
+                    };
+                    break;
+            }
+            
+            textarea.value = JSON.stringify(presetData, null, 2);
+            updateTopicInfo();
+        }
+
+        // 뉴스 데이터 전송 API 테스트
+        async function testSendNewsData() {
+            const category = document.getElementById('category').value;
+            const newsDataBody = document.getElementById('newsDataBody').value;
+            const resultDiv = document.getElementById('sendResult');
+            const btn = document.getElementById('sendBtn');
+
+            if (!category) {
+                alert('카테고리를 선택해주세요.');
+                return;
+            }
+
+            if (!newsDataBody.trim()) {
+                alert('뉴스 데이터를 입력해주세요.');
+                return;
+            }
+
+            try {
+                // JSON 형식 검증
+                const requestBody = JSON.parse(newsDataBody);
+                
+                btn.disabled = true;
+                btn.textContent = '📤 전송 중...';
+
+                resultDiv.className = 'result-box';
+                resultDiv.textContent = '뉴스 데이터 전송 중...';
+
+                const response = await fetch(`${apiDomain}/api/v1/data/${category}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: newsDataBody
+                });
+
+                const result = await response.text();
+                let parsedResult;
+                try {
+                    parsedResult = JSON.parse(result);
+                } catch {
+                    parsedResult = result;
+                }
+
+                if (response.ok) {
+                    resultDiv.className = 'result-box success';
+                    resultDiv.textContent = `✅ 전송 성공 (${response.status})\n\n` + 
+                                           `토픽: news-${category}\n\n` +
+                                           JSON.stringify(parsedResult, null, 2);
+                } else {
+                    resultDiv.className = 'result-box error';
+                    resultDiv.textContent = `❌ 전송 실패 (${response.status})\n\n` + 
+                                           JSON.stringify(parsedResult, null, 2);
+                }
+
+            } catch (error) {
+                resultDiv.className = 'result-box error';
+                if (error instanceof SyntaxError) {
+                    resultDiv.textContent = `❌ JSON 형식 오류\n\n요청 본문이 올바른 JSON 형식인지 확인해주세요.\n\n${error.message}`;
+                } else {
+                    resultDiv.textContent = `❌ 요청 실패\n\n${error.message}`;
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📤 뉴스 데이터 전송';
+            }
+        }
+
+        // 결과 초기화 함수
+        function clearResult() {
+            const resultDiv = document.getElementById('sendResult');
+            resultDiv.className = 'result-box';
+            resultDiv.textContent = '여기에 API 응답 결과가 표시됩니다...';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+.progressMenu {
+  position: relative;
+  display: flex;
+  background: white;
+  border-radius: $spacing-lg;
+  padding: $spacing-xs;
+  box-shadow: $shadow-sm;
+  border: $border-thin solid rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: $layout-lg;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.progressBackground {
+  position: absolute;
+  top: $spacing-xs;
+  left: $spacing-xs;
+  height: calc(100% - #{$spacing-xs} * 2);
+  background: linear-gradient(90deg, $primary 0%, $primary-light 100%);
+  border-radius: $spacing-md;
+  box-shadow: $shadow-sm;
+  z-index: 1;
+  opacity: 0.9;
+  transition: width 0.3s ease;
+  max-width: calc(100% - #{$spacing-xs} * 2);
+}
+
+.stepItem {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm;
+  border-radius: $spacing-md;
+  transition: all 0.3s ease;
+  z-index: 2;
+
+  &.completed {
+    .stepLabel {
+      color: $white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .stepIndicator {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      
+      .stepNumber {
+        color: $white;
+        font-weight: $font-bold;
+      }
+    }
+  }
+
+  &.pending {
+    .stepLabel {
+      color: $gray-600;
+    }
+
+    .stepIndicator {
+      background: $gray-100;
+      border: 2px solid $gray-300;
+      
+      .stepNumber {
+        color: $gray-500;
+        font-weight: $font-medium;
+      }
+    }
+  }
+}
+
+.stepLabel {
+  text-align: center;
+  white-space: nowrap;
+  font-size: $text-xs;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+
+  @include tablet {
+    font-size: $text-2xs;
+  }
+}
+
+.stepIndicator {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  
+  @include tablet {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.stepNumber {
+  font-size: $text-xs;
+  line-height: 1;
+  transition: all 0.3s ease;
+  
+  @include tablet {
+    font-size: $text-2xs;
+  }
+}
+
+@include mobile {
+  .progressMenu {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .stepItem {
+    padding: $spacing-xs;
+    gap: $spacing-2xs;
+  }
+
+  .stepLabel {
+    font-size: $text-2xs;
+    line-height: 1.1;
+  }
+
+  .stepIndicator {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stepNumber {
+    font-size: $text-3xs;
+  }
+}

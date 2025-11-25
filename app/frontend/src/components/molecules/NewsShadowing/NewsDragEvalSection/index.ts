@@ -1,0 +1,1 @@
+export { NewsDragEvalSection } from './NewsDragEvalSection';

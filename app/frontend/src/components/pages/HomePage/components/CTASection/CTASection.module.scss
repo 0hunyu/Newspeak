@@ -1,0 +1,47 @@
+.ctaSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4xl $spacing-2xl;
+  position: relative;
+  background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+
+  @include mobile {
+    padding: $spacing-2xl $spacing-lg;
+  }
+
+  h2, p, span {
+    color: $white !important;
+  }
+}
+
+.ctaContainer {
+  width: 100%;
+  max-width: $container-md;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-2xl;
+  position: relative;
+  z-index: 2;
+}
+
+.ctaButton {
+  button {
+    box-shadow: 0 8px 32px rgba($black, 0.2);
+
+    &:hover {
+      box-shadow: 0 12px 40px rgba($black, 0.3);
+    }
+  }
+}
+
+.ctaFooter {
+  margin-top: $spacing-lg;
+}

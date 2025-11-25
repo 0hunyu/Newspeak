@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사용자 API 테스트 - NewSpeaking</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: #666;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #555;
+        }
+        
+        .token-section {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .token-section h3 {
+            margin: 0 0 0.5rem 0;
+            color: #856404;
+        }
+        
+        .token-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+        
+        .api-section {
+            margin-bottom: 3rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .api-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .api-content {
+            padding: 1.5rem;
+            background: white;
+        }
+        
+        .method-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .post { background: #28a745; }
+        .get { background: #007bff; }
+        .delete { background: #dc3545; }
+        .patch { background: #fd7e14; }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .success { border-color: #28a745; background-color: #d4edda; }
+        .error { border-color: #dc3545; background-color: #f8d7da; }
+        
+        .example-section {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .example-section h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+        
+        .example-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #495057;
+            white-space: pre-wrap;
+        }
+        
+        .required-auth {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 6px;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="nav-link">← 메인 페이지로 돌아가기</a>
+            <h1>👤 사용자 API 테스트</h1>
+            <p>UserController의 모든 API를 테스트할 수 있습니다 (쿠키 기반 인증)</p>
+        </div>
+
+        <!-- 쿠키 기반 인증 안내 -->
+        <div class="token-section">
+            <h3>🍪 쿠키 기반 인증</h3>
+            <p>모든 사용자 API는 HttpOnly 쿠키로 저장된 JWT Access Token이 필요합니다.</p>
+            <p>먼저 <a href="auth.html" style="color: #667eea;">인증 페이지</a>에서 로그인하여 토큰을 발급받으세요.</p>
+        </div>
+
+        <!-- 1. 현재 사용자 프로필 조회 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/users/me - 현재 사용자 프로필 조회
+            </div>
+            <div class="api-content">
+                <div class="required-auth">
+                    ⚠️ 이 API는 인증이 필요합니다. 쿠키에 저장된 JWT Token이 자동으로 사용됩니다.
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "내 정보 조회 성공",
+  "data": {
+    "user": {
+      "id": 12345,
+      "email": "kakao_12345678",
+      "nickname": "홍길동",
+      "profileImageUrl": "https://example.com/profile.jpg",
+      "rating": 1250,
+      "createdAt": "2024-01-15T10:30:00",
+      "updatedAt": "2024-01-20T14:20:00"
+    }
+  }
+}</div>
+                </div>
+                
+                <form id="getProfileForm">
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('getProfileResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="getProfileResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 사용자 정보 수정 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge patch">PATCH</span>
+                /api/v1/users/me - 사용자 정보 수정
+            </div>
+            <div class="api-content">
+                <div class="required-auth">
+                    ⚠️ 이 API는 인증이 필요합니다. 쿠키에 저장된 JWT Token이 자동으로 사용됩니다.
+                </div>
+                
+                <div class="example-section">
+                    <h4>📝 요청 예시 - Request Body</h4>
+                    <div class="example-code">{
+  "nickname": "새로운닉네임",
+  "email": "new@example.com",
+  "profileImageUrl": "https://example.com/new-profile.jpg"
+}</div>
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "정보가 수정되었습니다.",
+  "data": {
+    "user": {
+      "id": 12345,
+      "email": "kakao_12345678",
+      "nickname": "새로운닉네임",
+      "profileImageUrl": "https://example.com/new-profile.jpg",
+      "rating": 1250,
+      "createdAt": "2024-01-15T10:30:00",
+      "updatedAt": "2024-01-21T15:30:00"
+    }
+  }
+}</div>
+                </div>
+                
+                <form id="updateProfileForm">
+                    <div class="form-group">
+                        <label for="updateNickname">닉네임 (선택사항)</label>
+                        <input type="text" id="updateNickname" placeholder="변경할 닉네임">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateEmail">이메일 (선택사항)</label>
+                        <input type="email" id="updateEmail" placeholder="변경할 이메일">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateProfileUrl">프로필 이미지 URL (선택사항)</label>
+                        <input type="url" id="updateProfileUrl" placeholder="변경할 프로필 이미지 URL">
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('updateProfileResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="updateProfileResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 회원탈퇴 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge delete">DELETE</span>
+                /api/v1/users/me - 회원탈퇴
+            </div>
+            <div class="api-content">
+                <div class="required-auth">
+                    ⚠️ 이 API는 인증이 필요합니다. 쿠키에 저장된 JWT Token이 자동으로 사용됩니다.
+                </div>
+                
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "회원탈퇴가 완료되었습니다."
+}</div>
+                </div>
+                
+                <form id="deleteUserForm">
+                    <button type="submit" class="test-btn" style="background: #dc3545;">⚠️ 회원탈퇴 테스트</button>
+                    <button type="button" class="test-btn" onclick="clearResult('deleteUserResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="deleteUserResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 사용자 검색 API -->
+        <div class="api-section">
+            <div class="api-header">
+                <span class="method-badge get">GET</span>
+                /api/v1/users/search - 사용자 검색 (닉네임 기반)
+            </div>
+            <div class="api-content">
+                <div class="required-auth">
+                    ⚠️ 이 API는 인증이 필요합니다. 쿠키에 저장된 JWT Token이 자동으로 사용됩니다.
+                </div>
+
+                <div class="example-section">
+                    <h4>📄 응답 예시</h4>
+                    <div class="example-code">{
+  "success": true,
+  "message": "성공하였습니다.",
+  "data": {
+    "users": [
+      {
+        "id": 12345,
+        "email": "kakao_12345678",
+        "nickname": "홍길동",
+        "profileImageUrl": "https://example.com/profile1.jpg",
+        "rating": 1250,
+        "createdAt": "2024-01-15T10:30:00",
+        "updatedAt": "2024-01-20T14:20:00"
+      },
+      {
+        "id": 67890,
+        "email": "kakao_87654321", 
+        "nickname": "홍길순",
+        "profileImageUrl": "https://example.com/profile2.jpg",
+        "rating": 980,
+        "createdAt": "2024-01-10T09:15:00",
+        "updatedAt": "2024-01-18T12:45:00"
+      }
+    ]
+  }
+}</div>
+                </div>
+                
+                <form id="searchUsersForm">
+                    <div class="form-group">
+                        <label for="searchNickname">검색할 닉네임</label>
+                        <input type="text" id="searchNickname" value="testuser" placeholder="기본값: testuser">
+                    </div>
+                    <button type="submit" class="test-btn">테스트 실행</button>
+                    <button type="button" class="test-btn" onclick="clearResult('searchUsersResult')">결과 초기화</button>
+                </form>
+                
+                <div class="result-section">
+                    <h4>테스트 결과</h4>
+                    <div id="searchUsersResult" class="result-box">결과가 여기에 표시됩니다.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 도메인 가져오기 함수
+        function getApiDomain() {
+            return localStorage.getItem('apiDomain') || 'http://localhost:8080';
+        }
+
+        // 공통 함수들
+        function clearResult(resultId) {
+            document.getElementById(resultId).textContent = '결과가 여기에 표시됩니다.';
+            document.getElementById(resultId).className = 'result-box';
+        }
+
+        function displayResult(resultId, data, isSuccess) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = JSON.stringify(data, null, 2);
+            resultElement.className = `result-box ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        function displayError(resultId, error) {
+            const resultElement = document.getElementById(resultId);
+            resultElement.textContent = `Error: ${error.message || error}`;
+            resultElement.className = 'result-box error';
+        }
+
+        function getAuthHeaders() {
+            return {
+                'Content-Type': 'application/json',
+            };
+        }
+
+        // 1. 현재 사용자 프로필 조회 API 테스트
+        document.getElementById('getProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const url = `${getApiDomain()}/api/v1/users/me`;
+            
+            try {
+                const headers = getAuthHeaders();
+                delete headers['Content-Type']; // GET 요청에서는 불필요
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: "include",
+                    headers: headers
+                });
+                
+                const data = await response.json();
+                displayResult('getProfileResult', data, response.ok);
+            } catch (error) {
+                displayError('getProfileResult', error);
+            }
+        });
+
+        // 2. 사용자 정보 수정 API 테스트
+        document.getElementById('updateProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nickname = document.getElementById('updateNickname').value;
+            const email = document.getElementById('updateEmail').value;
+            const profileImageUrl = document.getElementById('updateProfileUrl').value;
+            const url = `${getApiDomain()}/api/v1/users/me`;
+            
+            // 최소 하나의 필드는 있어야 함
+            if (!nickname && !email && !profileImageUrl) {
+                alert('최소한 하나의 필드는 입력해주세요.');
+                return;
+            }
+            
+            const requestBody = {};
+            if (nickname) requestBody.nickname = nickname;
+            if (email) requestBody.email = email;
+            if (profileImageUrl) requestBody.profileImageUrl = profileImageUrl;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'PATCH',
+                    credentials: "include",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(requestBody)
+                });
+                
+                const data = await response.json();
+                displayResult('updateProfileResult', data, response.ok);
+            } catch (error) {
+                displayError('updateProfileResult', error);
+            }
+        });
+
+        // 3. 회원탈퇴 API 테스트
+        document.getElementById('deleteUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!confirm('정말로 회원탈퇴 API를 테스트하시겠습니까? 이는 테스트 목적이지만 실제 계정에 영향을 줄 수 있습니다.')) {
+                return;
+            }
+            
+            const url = `${getApiDomain()}/api/v1/users/me`;
+            
+            try {
+                const headers = getAuthHeaders();
+                delete headers['Content-Type']; // DELETE 요청에서는 불필요
+                
+                const response = await fetch(url, {
+                    method: 'DELETE',
+                    credentials: "include",
+                    headers: headers,
+                    body: JSON.stringify(requestBody)
+                });
+                
+                const data = await response.json();
+                displayResult('deleteUserResult', data, response.ok);
+            } catch (error) {
+                displayError('deleteUserResult', error);
+            }
+        });
+
+        // 4. 사용자 검색 API 테스트
+        document.getElementById('searchUsersForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nickname = document.getElementById('searchNickname').value;
+            const baseUrl = `${getApiDomain()}/api/v1/users/search`;
+            
+            if (!nickname) {
+                alert('검색할 닉네임을 입력해주세요.');
+                return;
+            }
+
+            const url = `${baseUrl}?nickname=${encodeURIComponent(nickname)}`;
+            
+            try {
+                const headers = getAuthHeaders();
+                delete headers['Content-Type']; // GET 요청에서는 불필요
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: "include",
+                    headers: headers
+                });
+                
+                const data = await response.json();
+                displayResult('searchUsersResult', data, response.ok);
+            } catch (error) {
+                displayError('searchUsersResult', error);
+            }
+        });
+
+    </script>
+</body>
+</html>

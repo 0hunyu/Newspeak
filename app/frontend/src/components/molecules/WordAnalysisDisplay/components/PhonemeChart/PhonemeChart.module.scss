@@ -1,0 +1,75 @@
+.container {
+  min-width: $container-sm;
+  padding: $spacing-md;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+  padding-bottom: $spacing-xs;
+  border-bottom: $border-thin solid $gray-200;
+  
+  .excellent { color: $success; }
+  .good { color: $warning; }
+  .needsWork { color: $error; }
+}
+
+.chart {
+  padding: 0;
+  border-radius: $radius-sm;
+}
+
+.chartSvg {
+  width: 100%;
+  height: $spacing-5xl;
+  display: block;
+}
+
+.chartLine {
+  fill: none;
+  stroke: $primary;
+  stroke-width: $border-normal;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chartPoint {
+  fill: white;
+  stroke-width: $border-normal;
+  
+  &.excellent { 
+    stroke: $success;
+    fill: $success;
+  }
+  &.good { 
+    stroke: $warning;
+    fill: $warning;
+  }
+  &.needsWork { 
+    stroke: $error;
+    fill: $error;
+  }
+}
+
+.phonemeLabel {
+  font-family: monospace;
+  font-size: $text-xs;
+}
+
+.noData {
+  width: 100%;
+  height: $spacing-5xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback {
+  text-align: center;
+  margin-top: $spacing-md;
+  padding-top: $spacing-sm;
+  border-top: $border-thin solid $gray-200;
+  line-height: 1.5;
+}

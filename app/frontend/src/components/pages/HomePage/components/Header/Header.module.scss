@@ -1,0 +1,125 @@
+@use 'sass:color';
+
+.header {
+  height: $size-lg;
+  background-color: $white;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.container {
+  max-width: $container-xl;
+  margin: 0 auto;
+  padding: 0 $spacing-4xl;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  @include mobile {
+    padding: 0 $spacing-md;
+    justify-content: space-between;
+  }
+}
+
+.logo {
+  font-size: $text-2xl;
+  font-weight: $font-bold;
+  color: $primary;
+  text-decoration: none;
+  transition: color 250ms ease-in-out;
+  flex-shrink: 0;
+  
+  &:hover {
+    color: color.adjust($primary, $lightness: -10%);
+  }
+}
+
+.centerNav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0; // flex item이 줄어들 수 있도록
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.rightNav {
+  display: flex;
+  gap: $spacing-xl;
+  align-items: center;
+  flex-shrink: 0; // 프로필 영역이 줄어들지 않도록
+
+  a:not(.loginButton) {
+    font-size: $text-base;
+    font-weight: $font-medium;
+    color: $gray-700;
+    text-decoration: none;
+    transition: color 250ms ease-in-out;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.loginButton {
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-md;
+  font-size: $text-base;
+  font-weight: $font-medium;
+  border: none;
+  cursor: pointer;
+  transition: all 250ms ease-in-out;
+  text-decoration: none;
+  background-color: $primary;
+  color: $white;
+
+  &:hover {
+    background-color: color.adjust($primary, $lightness: -10%);
+    transform: $transform-hover;
+    color: $white;
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: $spacing-sm;
+  gap: $spacing-xs;
+
+  @include mobile {
+    display: flex;
+  }
+}
+
+.hamburgerLine {
+  width: $size-xs;
+  height: $border-normal;
+  background-color: $gray-700;
+  border-radius: $radius-sm;
+  transition: all 300ms ease-in-out;
+}
+
+.hamburger.active {
+  .hamburgerLine:nth-child(1) {
+    transform: rotate(45deg) translate($spacing-xs, $spacing-xs);
+  }
+  
+  .hamburgerLine:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburgerLine:nth-child(3) {
+    transform: rotate(-45deg) translate($spacing-xs, -$spacing-xs);
+  }
+}
